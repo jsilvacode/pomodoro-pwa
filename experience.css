@@ -232,6 +232,7 @@ dialog.task-actions-dialog::backdrop { background: rgba(3,12,21,.2); backdrop-fi
 #editorialAd:not([hidden]) { margin:32px auto; width:min(92%,728px); min-height:100px; text-align:center; }
 body.focus-mode #editorialAd, #editorialAd[hidden] { display:none !important; }
 @media(max-width:600px) {
+  body.integrated-home:not(.focus-mode) .home-intro h1 { font-size:clamp(1.55rem, 7.7vw, 2rem); }
   .integrated-home .home-intro p { min-height:2.9em; }
   #editorialAd:not([hidden]) { min-height:250px; }
 }

@@ -76,7 +76,7 @@ const TRANSLATIONS = {
     "focus.back":"Exit","scene.title":"Scenes","scene.intro":"Choose where you want to be.","scene.rotate":"Change when starting a new work block","scene.horizonte":"Horizon","scene.refugio":"Retreat","scene.aura":"Aura","scene.horizonte.description":"An open lake in sunset light","scene.refugio.description":"Woodland, mist and quiet","scene.aura.description":"Light and color, without distractions","scene.loading":"Preparing your scene…","scene.error":"Unable to load. Your current scene is still here.","scene.ready":"Scene ready.",
     'nav.focus':'Focus','nav.today':'Today','nav.progress':'Progress','nav.more':'More','nav.settings':'Settings',
     'nav.timer':'Timer','nav.tasks':'Tasks','nav.guide':'Guide','nav.install':'Install App','nav.support':'Support project',
-    'home.kicker':'YOUR FOCUS SPACE','home.title':'Do more, at your own pace.','home.subtitle':'Pick a task and focus with or without a time limit.',
+    'home.kicker':'YOUR FOCUS SPACE','home.title':'Focus at your pace.','home.subtitle':'Pick a task and focus with or without a time limit.',
     'page.title':'Online Pomodoro timer with tasks | Flowmodoro','guide.methods':'Calculate your break ↗',
     'sponsor.contact':'Sponsorship inquiries',
     'flow.on':'Open-ended','flow.off':'Fixed time','flow.finish':'Finish and rest','flow.label':'1 min off per 5 min of focus',
