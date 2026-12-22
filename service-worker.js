@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flowmodoro-v63';
+const CACHE_NAME = 'flowmodoro-v64';
 const AUDIO_CACHE_NAME = 'flowmodoro-audio-v1';
 const ASSETS = [
   './',

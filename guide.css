@@ -21,3 +21,5 @@ aside small { display: block; color: #b2c6ce; font-size: .7rem; letter-spacing: 
 .plan { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap:1rem; }
 .plan dd { margin:0; color:#9de5d3; font-size:1.7rem; font-variant-numeric:tabular-nums; }
 #budget { white-space:nowrap; color:#9de5d3; }
+.rhythm { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; margin-bottom:1rem; }
+.rhythm select { font:inherit; padding:.5rem .85rem; border-radius:.8rem; background:#0b1a25; color:#9de5d3; border:1px solid #649287; }

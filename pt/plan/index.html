@@ -3,9 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calculadora Pomodoro: planeje seu tempo de estudo | Flowmodoro</title>
-  <meta name="description" content="Veja quantos pomodoros de 25 minutos cabem no seu horário. Calcule o tempo de estudo, as pausas curtas e longas e os minutos que sobram.">
+  <title>Calculadora Pomodoro 25/5 e 50/10 para estudar | Flowmodoro</title>
+  <meta name="description" content="Compare os ritmos Pomodoro 25/5 e 50/10. Calcule blocos de foco, pausas e tempo livre com exemplos para uma ou duas horas de estudo.">
   <link rel="canonical" href="https://www.flowmodoro.cloud/pt/plan/">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"WebApplication",
+    "name":"Calculadora Pomodoro 25/5 e 50/10","inLanguage":"pt",
+    "url":"https://www.flowmodoro.cloud/pt/plan/",
+    "description":"Calcule blocos de estudo completos, pausas entre eles e o tempo que sobra.",
+    "applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,
+    "author":{"@type":"Person","name":"Julio Silva","url":"https://www.flowmodoro.cloud/es/info/"}
+  }
+  </script>
   <link rel="alternate" hreflang="es" href="https://www.flowmodoro.cloud/es/plan/">
   <link rel="alternate" hreflang="en" href="https://www.flowmodoro.cloud/en/plan/">
   <link rel="alternate" hreflang="pt" href="https://www.flowmodoro.cloud/pt/plan/">
@@ -19,6 +29,9 @@
   <h1>Quantos pomodoros cabem no seu dia?</h1>
   <p>Com uma hora antes da aula, dá para completar dois blocos de 25 minutos com uma pausa de 5. Use os últimos 5 minutos para anotar as dúvidas que quer tirar.</p>
   <section>
+    <label class="rhythm" for="rhythm">Foco / pausa
+      <select id="rhythm"><option value="25">25 / 5 min</option><option value="50">50 / 10 min</option></select>
+    </label>
     <label for="available">Tempo disponível · <strong id="budget">60 min</strong></label>
     <input id="available" type="range" min="25" max="480" step="5" value="60">
     <dl class="plan" aria-live="polite">
@@ -29,10 +42,12 @@
     </dl>
     <a class="cta" href="../../">Abrir o relógio →</a>
   </section>
-  <h2>Como calculamos o horário</h2>
-  <p>Cada bloco dura 25 minutos. Entre os blocos, reservamos 5 minutos de pausa, ou 15 depois de cada quarto bloco. O cálculo termina no fim do último bloco completo. Você pode descansar depois sem descontar esse tempo do seu horário.</p>
+  <h2>Pomodoro 25/5 ou 50/10: qual escolher?</h2>
+  <p>No ritmo 25/5, você mantém o foco por 25 minutos e descansa por 5. Experimente para revisar cartões ou fazer exercícios curtos. O ritmo 50/10 reserva 50 minutos de trabalho e 10 de pausa, uma opção para leituras longas ou programação.</p>
+  <p>A calculadora só inclui pausas entre blocos completos. Após cada quarto bloco, a pausa longa substitui a curta: 15 minutos no 25/5 ou 30 no 50/10. No relógio, escolha Tempo definido, selecione o ritmo nos ajustes e salve.</p>
   <h2>Exemplo: duas horas de estudo</h2>
   <p>Revise a matéria no primeiro bloco, faça exercícios nos dois seguintes e corrija as respostas no quarto. São 100 minutos de foco, 15 de pausas e 5 de sobra. Em Hoje, escolha uma meta diária próxima do tempo de foco. O planejamento não altera seus ajustes.</p>
+  <p>Com 50/10, você também tem 100 minutos de foco: leia por 50 minutos, descanse por 10 e faça um resumo nos 50 seguintes. Sobram 10 minutos e há menos interrupções.</p>
   <a href="../">Prefere tempo livre? Calcule sua pausa proporcional.</a>
 </main>
 <footer>Julio Silva <a href="../../es/info/">Privacidade, termos e contato (espanhol)</a></footer>

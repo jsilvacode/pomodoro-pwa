@@ -10,6 +10,10 @@ test('all localized planners link back to the timer and each other', () => {
   for (const lang of ['es','en','pt']) {
     const path = lang + '/plan/';
     const page = read(path + 'index.html');
+    const schema = JSON.parse(page.match(/application\/ld\+json">([^<]+)/)[1]);
+    assert.equal(schema.inLanguage, lang);
+    assert.equal(schema.url, origin + path);
+    assert.ok(page.includes('id="rhythm"'));
     assert.ok(read('sitemap.xml').includes(`<loc>${origin}${path}</loc>`));
     assert.ok(read(lang + '/index.html').includes('href="plan/"'));
     assert.ok(page.includes(`rel="canonical" href="${origin}${path}"`));
@@ -21,13 +25,20 @@ test('all localized planners link back to the timer and each other', () => {
 });
 
 test('planner counts only full blocks and substitutes a longer fourth break', () => {
-  const nodes = {available:{valueAsNumber:60,addEventListener(_, fn){this.input = fn;}}};
+  const nodes = {available:{valueAsNumber:60,addEventListener(_, fn){this.input = fn;}},
+    rhythm:{value:'25',addEventListener(_, fn){this.change = fn;}}};
   vm.runInNewContext(read('planner.js'), {
     document:{getElementById:id => nodes[id] ||= {}}, window:{addEventListener(){}}
   });
   for (const [minutes, expected] of [[25,[1,25,0,0]],[60,[2,50,5,5]],[150,[4,100,15,35]],[155,[5,125,30,0]]]) {
     nodes.available.valueAsNumber = minutes;
     nodes.available.input();
+    assert.deepEqual(['blocks','focus','breaks','left'].map(k=>Number(nodes[k].textContent)),expected);
+  }
+  nodes.rhythm.value = '50';
+  for (const [minutes, expected] of [[25,[0,0,0,25]],[120,[2,100,10,10]],[310,[5,250,60,0]]]) {
+    nodes.available.valueAsNumber = minutes;
+    nodes.rhythm.change();
     assert.deepEqual(['blocks','focus','breaks','left'].map(k=>Number(nodes[k].textContent)),expected);
   }
 });

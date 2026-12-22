@@ -492,3 +492,54 @@ test('daily goal persists and only completed work contributes', () => {
   assert.match(loaded.el('goalHint').textContent, /Meta cumplida/);
   assert.equal(loaded.el('goalProgress').value, 25);
 });
+
+test('streaks use local calendar days, allow today to finish and ignore duplicate days, breaks and future entries', () => {
+  const noon = day => new Date(2026, 2, day, 12).getTime();
+  const history = [7,8,8,9,12].map(day => ({mode:'work',completedAt:noon(day),durationMin:25}));
+  history.push({mode:'short',completedAt:noon(10),durationMin:5});
+  const saved = {fm_history:JSON.stringify(history)};
+  const app = createApp(saved, noon(10));
+  assert.equal(app.el('currentStreak').textContent, '3 días');
+  assert.match(app.el('streakHelp').textContent, /mantener/);
+  assert.equal(app.el('focusAwards').innerHTML.match(/class="earned"/g).length, 2);
+  const later = createApp(saved, noon(11));
+  assert.equal(later.el('currentStreak').textContent, '0 días');
+  assert.equal(later.el('bestStreak').textContent, '3 días');
+});
+
+test('changing stats range preserves weekly totals, compares equal periods and pages through work', () => {
+  const day = n => new Date(2026, 5, 30 - n, 11).getTime();
+  const history = [30, 29, 7, 6, ...Array(12).fill(0)].map(n=>({mode:'work',durationMin:50,completedAt:day(n)}));
+  const app = createApp({fm_history:JSON.stringify(history)},day(0));
+  assert.equal(app.el('weekSessions').textContent,'13');
+  assert.equal(app.el('periodComparison').textContent,'Período anterior: 50 min');
+  assert.equal(app.el('moreHistory').hidden,false);
+  app.el('moreHistory').click();
+  assert.equal(app.el('sessionHistory').innerHTML.match(/history-item/g).length,13);
+  assert.equal(app.el('moreHistory').hidden,true);
+  app.el('statsRange').value='30';
+  app.el('statsRange').dispatch('change');
+  assert.equal(app.el('periodTotals').textContent,'15 sesiones · 750 min');
+  assert.equal(app.el('weekSessions').textContent,'13');
+  assert.equal(app.el('weekChart').hidden,true);
+  app.el('statsRange').value='90';
+  app.el('statsRange').dispatch('change');
+  assert.equal(app.el('periodTotals').textContent,'16 sesiones · 800 min');
+  assert.match(app.el('focusAwards').innerHTML,/10 horas de foco<small>✓/);
+});
+
+test('50/10 preset only updates settings on save and never resets a paused session', () => {
+  const app = createApp();
+  app.run('startTimer()');
+  app.advance(7000);
+  app.run('pauseTimer(); openSettings()');
+  app.el('extendedPreset').click();
+  assert.equal(app.state().durations.work,25);
+  app.el('saveSettings').click();
+  assert.deepEqual(app.state().durations, {work:50,short:10,long:30});
+  assert.equal(app.state().timeLeft,1493);
+  app.run('openSettings()');
+  app.el('classicPreset').click();
+  app.el('saveSettings').click();
+  assert.deepEqual(app.state().durations,{work:25,short:5,long:15});
+});

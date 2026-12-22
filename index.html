@@ -320,7 +320,7 @@
       <div class="progress-disclosure" id="progress-section">
         <button class="progress-disclosure-trigger" id="activityOpenBtn" type="button" aria-haspopup="dialog" aria-controls="activityDialog">
           <span class="progress-disclosure-summary">
-            <span class="progress-disclosure-eyebrow" data-i18n="progress.week">Esta semana</span>
+            <span class="progress-disclosure-eyebrow" data-i18n="stats.week">Últimos 7 días</span>
             <strong><span id="weekSessions">0</span> <span data-i18n="today.sessions">sesiones</span> · <span id="weekMinutes">0</span> min</strong>
           </span>
           <span class="progress-disclosure-action" data-i18n="progress.details">Ver actividad</span>
@@ -565,6 +565,10 @@
 
     <div class="drawer-section drawer-section-primary" id="timerSettingsSection">
       <h3 data-i18n="settings.timer">Temporizador</h3>
+      <div class="focus-presets">
+        <button type="button" id="classicPreset">25 / 5 min</button>
+        <button type="button" id="extendedPreset">50 / 10 min</button>
+      </div>
       <div class="duration-settings">
         <label><span data-i18n="settings.work">Foco</span><input type="number" id="setWork" min="1" max="60" value="25" class="setting-input" /><small>min</small></label>
         <label><span data-i18n="settings.short">Descanso corto</span><input type="number" id="setShort" min="1" max="30" value="5" class="setting-input" /><small>min</small></label>
@@ -621,14 +625,27 @@
         <div class="activity-dialog-panel">
           <header class="activity-dialog-header">
             <div>
-              <span class="progress-disclosure-eyebrow" data-i18n="progress.week">Esta semana</span>
+              <span class="progress-disclosure-eyebrow" data-i18n="stats.device">En este dispositivo</span>
               <h2 id="activityDialogTitle" data-i18n="progress.activityTitle">Tu actividad</h2>
             </div>
             <button class="activity-dialog-close" id="activityCloseBtn" type="button" data-i18n-aria="progress.close" aria-label="Cerrar actividad">×</button>
           </header>
           <div class="progress-detail-body">
+          <div class="streak-stats">
+            <div><span data-i18n="stats.streak">Racha actual</span><strong id="currentStreak"></strong></div>
+            <div><span data-i18n="stats.best">Mejor racha</span><strong id="bestStreak"></strong></div>
+          </div>
+          <p id="streakHelp" class="stats-note"></p>
+          <h3 data-i18n="stats.awards">Logros</h3>
+          <ul id="focusAwards"></ul>
+          <div class="history-range">
+            <label for="statsRange" data-i18n="stats.period">Últimos días</label>
+            <select id="statsRange"><option>7</option><option>30</option><option>90</option></select>
+          </div>
+          <p id="periodTotals" aria-live="polite"></p>
           <p id="weekInsights"></p>
-          <div class="week-chart" id="weekChart" aria-label="Sesiones de foco de los últimos siete días"></div>
+          <p id="periodComparison" class="stats-note"></p>
+          <div class="week-chart" id="weekChart"></div>
           <div class="history-header">
             <div>
               <h3 data-i18n="progress.history">Historial reciente</h3>
@@ -637,6 +654,8 @@
             <button class="btn-ghost btn-sm" id="exportHistoryBtn" type="button" data-i18n="progress.export">Exportar</button>
           </div>
           <div class="session-history" id="sessionHistory"></div>
+          <button type="button" class="btn-ghost btn-sm" id="moreHistory" data-i18n="stats.more" hidden>Mostrar más sesiones</button>
+          <p class="stats-note" data-i18n="stats.limit">Las estadísticas y los logros se calculan con los últimos 500 registros locales, incluidos los descansos.</p>
           </div>
         </div>
       </dialog>

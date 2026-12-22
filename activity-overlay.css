@@ -133,6 +133,29 @@ body.integrated-home:not(.focus-mode) .progress-disclosure {
   padding: 1rem 1.4rem 1.4rem;
   overscroll-behavior: contain;
 }
+.focus-presets, .history-range, .streak-stats, #focusAwards {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .6rem;
+}
+.focus-presets { margin: .8rem 0; }
+.focus-presets button, .history-range select, #moreHistory {
+  color: #ebf5f6; background: #233f4c; border: 1px solid #657d88;
+  padding: .6rem .9rem; font: inherit; border-radius: 14px; cursor: pointer;
+}
+.focus-presets button:hover, #moreHistory:hover { border-color: #efb1bf; }
+.streak-stats > div, #focusAwards li {
+  flex: 1 1 7rem; padding: .85rem; background: #0c202b; border-radius: 16px;
+  color: #daeaef; font-size: .88rem;
+}
+.streak-stats strong { display:block; font-size:1.4rem; color:#efb1bf; }
+.stats-note { font-size:.82rem; line-height:1.5; color:#c1d4db; margin:.7rem 0 1rem; }
+#focusAwards { list-style:none; margin:.7rem 0 1.3rem; padding:0; align-items:stretch; }
+#focusAwards li { border:1px solid #3b5360; }
+#focusAwards small { display:block; margin-top:.3rem; font-size:.8rem; }
+#focusAwards .earned { border-color:#78cbb6; color:#a8f2dc; }
+.history-range { justify-content:space-between; border-top:1px solid var(--border); padding-top:1rem; }
+#periodTotals { font-weight:700; margin-top:.6rem; }
+#moreHistory:not([hidden]) { display:block; margin:.8rem auto; }
+#moreHistory[hidden], #weekChart[hidden] { display:none !important; }
 
 @media (min-width: 861px) {
   body.integrated-home:not(.focus-mode) .workspace-grid {

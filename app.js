@@ -14,8 +14,13 @@ const TRANSLATIONS = {
     'page.title':'Temporizador Pomodoro online con tareas | Flowmodoro','guide.methods':'Calcula tu descanso ↗',
     'sponsor.contact':'Consultar por patrocinios',
     'flow.on':'Tiempo libre','flow.off':'Tiempo definido','flow.finish':'Terminar y descansar','flow.label':'1 min de pausa por cada 5 de foco',
-    'goal.label':'Meta diaria','goal.insights':'{days}/7 días activos · {avg} por sesión',
+    'goal.label':'Meta diaria','stats.before':'Período anterior: {time}','stats.week':'Últimos 7 días','stats.none':'Sin sesiones de foco en este período.',
     'goal.left':'Te quedan {time} para tu meta.','goal.met':'¡Meta cumplida! Tómate un descanso.','plan.link':'Planificar mi tiempo ↗',
+    'stats.device':'En este dispositivo','stats.streak':'Racha actual','stats.best':'Mejor racha','stats.days':'{n} días','stats.day':'1 día',
+    'stats.keep':'Completa un bloque hoy para mantener tu racha.','stats.rule':'Cada día con al menos un bloque de foco terminado suma un día de racha.',
+    'stats.awards':'Logros','stats.first':'Primer bloque','stats.three':'3 días seguidos','stats.hours':'10 horas de foco','stats.earned':'Conseguido',
+    'stats.period':'Últimos días','stats.more':'Mostrar más sesiones','stats.summary':'{active}/{days} días activos · {avg} por sesión','stats.chart':'Sesiones de foco por día',
+    'stats.limit':'Las estadísticas y los logros se calculan con los últimos 500 registros locales, incluidos los descansos.',
     'home.logo':'Flowmodoro · Inicio','home.workspace':'Espacio de trabajo',
     'hero.badge':'✨ Tu flujo de trabajo perfecto','hero.title1':'Trabaja mejor,','hero.title2':'descansa mejor.',
     'hero.subtitle':'Usa la técnica Pomodoro para potenciar tu productividad con intervalos de trabajo y descanso que respetan tu cerebro.',
@@ -80,8 +85,13 @@ const TRANSLATIONS = {
     'page.title':'Online Pomodoro timer with tasks | Flowmodoro','guide.methods':'Calculate your break ↗',
     'sponsor.contact':'Sponsorship inquiries',
     'flow.on':'Open-ended','flow.off':'Fixed time','flow.finish':'Finish and rest','flow.label':'1 min off per 5 min of focus',
-    'goal.label':'Daily goal','goal.insights':'{days}/7 active days · {avg} per session',
+    'goal.label':'Daily goal','stats.before':'Previous period: {time}','stats.week':'Last 7 days','stats.none':'No focus sessions in this period.',
     'goal.left':'{time} left to reach your goal.','goal.met':'Goal reached! Take a break.','plan.link':'Plan my time ↗',
+    'stats.device':'On this device','stats.streak':'Current streak','stats.best':'Best streak','stats.days':'{n} days','stats.day':'1 day',
+    'stats.keep':'Finish a block today to keep your streak.','stats.rule':'Each day with a completed focus block adds one day to your streak.',
+    'stats.awards':'Achievements','stats.first':'First block','stats.three':'3 days in a row','stats.hours':'10 hours of focus','stats.earned':'Earned',
+    'stats.period':'Last days','stats.more':'Show more sessions','stats.summary':'{active}/{days} active days · {avg} per session','stats.chart':'Daily focus sessions',
+    'stats.limit':'Statistics and achievements use the last 500 entries stored locally, including breaks.',
     'home.logo':'Flowmodoro · Home','home.workspace':'Workspace',
     'hero.badge':'✨ Your perfect workflow','hero.title1':'Work smarter,','hero.title2':'rest better.',
     'hero.subtitle':'Use the Pomodoro technique with focused work and recovery intervals that respect your attention.',
@@ -145,8 +155,13 @@ const TRANSLATIONS = {
     'page.title':'Temporizador Pomodoro online com tarefas | Flowmodoro','guide.methods':'Calcule sua pausa ↗',
     'sponsor.contact':'Consultar sobre patrocínios',
     'flow.on':'Tempo livre','flow.off':'Tempo definido','flow.finish':'Terminar e descansar','flow.label':'1 min de pausa a cada 5 de foco',
-    'goal.label':'Meta diária','goal.insights':'{days}/7 dias ativos · {avg} por sessão',
+    'goal.label':'Meta diária','stats.before':'Período anterior: {time}','stats.week':'Últimos 7 dias','stats.none':'Nenhuma sessão de foco neste período.',
     'goal.left':'Faltam {time} para a meta.','goal.met':'Meta atingida! Faça uma pausa.','plan.link':'Planejar meu tempo ↗',
+    'stats.device':'Neste dispositivo','stats.streak':'Sequência atual','stats.best':'Melhor sequência','stats.days':'{n} dias','stats.day':'1 dia',
+    'stats.keep':'Conclua um bloco hoje para manter a sequência.','stats.rule':'Cada dia com pelo menos um bloco de foco concluído soma um dia à sequência.',
+    'stats.awards':'Conquistas','stats.first':'Primeiro bloco','stats.three':'3 dias seguidos','stats.hours':'10 horas de foco','stats.earned':'Conquistado',
+    'stats.period':'Últimos dias','stats.more':'Mostrar mais sessões','stats.summary':'{active}/{days} dias ativos · {avg} por sessão','stats.chart':'Sessões de foco por dia',
+    'stats.limit':'As estatísticas e conquistas usam os últimos 500 registros locais, incluindo pausas.',
     'hero.badge':'✨ Seu fluxo de trabalho ideal','hero.title1':'Trabalhe melhor,','hero.title2':'descanse melhor.','hero.subtitle':'Use a técnica Pomodoro para aumentar sua produtividade com intervalos de trabalho e descanso que respeitam sua atenção.','hero.cta':'Começar agora','hero.learn':'O que é Pomodoro?','hero.stat1':'min de foco','hero.stat2':'min de descanso','hero.stat3':'e depois 15 min de pausa',
     'timer.work':'Trabalho','timer.short':'Pausa curta','timer.long':'Pausa longa','timer.start':'Iniciar','timer.pause':'Pausar','timer.resume':'Retomar','timer.reset':'Reiniciar sessão','timer.utilities':'Controles adicionais','timer.adjustTimes':'Ajustar tempos','timer.confirmDiscard':'Descartar o bloco atual? O tempo não registrado será perdido.','timer.confirmReset':'Reiniciar e descartar o bloco atual? O tempo não registrado será perdido.','timer.focusTime':'Tempo de foco','timer.shortBreak':'Pausa curta','timer.longBreak':'Pausa longa',
     'timer.done.work':'Sessão de foco concluída.','timer.done.short':'Pausa concluída.','timer.done.long':'Pausa longa concluída.','timer.done.work.task':'Foco concluído · 🍅 {act}/{est} · {task}','timer.done.work.taskComplete':'Tarefa concluída · {task}','timer.focusTitle':'Focar em…','timer.focusChoose':'Escolher tarefa','timer.focusQuickAdd':'+ Nova tarefa…','timer.focusCompleted':'Tarefa concluída','timer.currentTask':'Esta sessão · {task}','timer.readyTask':'Próximo bloco · {task}','timer.nextTask':'Depois · {task}','timer.nextChoose':'Escolher uma tarefa para depois','timer.changeNext':'Trocar próxima tarefa',
@@ -761,6 +776,14 @@ dom.timerSettingsBtn.addEventListener('click', function() {
 dom.settingsCloseBtn.addEventListener('click', closeSettings);
 dom.settingsBackdrop.addEventListener('click', closeSettings);
 document.querySelectorAll('[data-drawer-close]').forEach(function(el){ el.addEventListener('click', closeSettings); });
+
+function previewPreset(work, short, long) {
+  dom.setWork.value = String(work);
+  dom.setShort.value = String(short);
+  dom.setLong.value = String(long);
+}
+$('classicPreset').addEventListener('click', () => previewPreset(25, 5, 15));
+$('extendedPreset').addEventListener('click', () => previewPreset(50, 10, 30));
 
 dom.saveSettings.addEventListener('click', function() {
   state.durations = {
@@ -2154,33 +2177,97 @@ function startOfDay(date) {
   return d;
 }
 
+// Convert local calendar dates to consecutive integers even across DST changes.
+function calendarDay(date) {
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+}
+
+function focusStats(entries, today) {
+  const counts = new Map();
+  let seconds = 0;
+  for (const entry of entries) {
+    const day = calendarDay(new Date(entry.completedAt));
+    counts.set(day, (counts.get(day) || 0) + 1);
+    seconds += Math.round(entry.durationMin * 60);
+  }
+  let last, run = 0, best = 0;
+  for (const day of [...counts.keys()].sort((a,b) => a-b)) {
+    run = day === last + 1 ? run + 1 : 1;
+    best = Math.max(best, run);
+    last = day;
+  }
+  return {counts, seconds, best, current:last >= today - 1 ? run : 0};
+}
+
+function renderStreak(stats, today) {
+  const days = n => n === 1 ? t('stats.day') : t('stats.days', {n});
+  $('currentStreak').textContent = days(stats.current);
+  $('bestStreak').textContent = days(stats.best);
+  $('streakHelp').textContent = t(stats.current && !stats.counts.has(today) ? 'stats.keep' : 'stats.rule');
+  const awards = [
+    ['stats.first', stats.counts.size, 1],
+    ['stats.three', stats.best, 3],
+    ['stats.hours', Math.floor(stats.seconds / 3600), 10]
+  ];
+  $('focusAwards').innerHTML = awards.map(([key,value,target]) => {
+    const earned = value >= target;
+    const progress = earned ? '✓ ' + t('stats.earned') : value + ' / ' + target;
+    return '<li class="' + (earned ? 'earned' : '') + '">' + escapeHtml(t(key)) +
+      '<small>' + escapeHtml(progress) + '</small></li>';
+  }).join('');
+}
+
+let historyLimit = 12;
+$('statsRange').addEventListener('change', function() {
+  historyLimit = 12;
+  renderProgress();
+});
+$('moreHistory').addEventListener('click', function() {
+  historyLimit += 12;
+  renderProgress();
+});
+
 function renderProgress() {
   const now = new Date();
-  const sevenDaysAgo = startOfDay(now);
-  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
-  const weekEntries = state.history.filter(function(entry){ return entry.mode === 'work' && entry.completedAt >= sevenDaysAgo.getTime(); });
+  const today = calendarDay(now);
+  const work = state.history.filter(e => e.mode === 'work' && e.completedAt <= now.getTime() && e.durationMin > 0);
+  const stats = focusStats(work, today);
+  renderStreak(stats, today);
+  const range = Number($('statsRange').value) || 7;
+  const within = days => work.filter(e => calendarDay(new Date(e.completedAt)) > today - days);
+  const weekEntries = within(7);
   dom.weekSessions.textContent = String(weekEntries.length);
   const weekMinutes = weekEntries.reduce((sum, entry) => sum + entry.durationMin, 0);
   dom.weekMinutes.textContent = String(Math.round(weekMinutes));
+  const selected = range === 7 ? weekEntries : within(range);
+  const minutes = selected.reduce((sum, e) => sum + e.durationMin, 0);
+  const previousSeconds = within(range * 2)
+    .filter(e => calendarDay(new Date(e.completedAt)) <= today - range)
+    .reduce((sum, e) => sum + Math.round(e.durationMin * 60), 0);
+  $('periodComparison').textContent = t('stats.before', {time: previousSeconds ? durationLabel(previousSeconds / 60) : '0 min'});
+  const active = [...stats.counts.keys()].filter(day => day > today - range).length;
+  $('periodTotals').textContent = selected.length + ' ' + t('today.sessions') + ' · ' + (minutes ? durationLabel(minutes) : '0 min');
   const days = [];
   for (let i=6; i>=0; i--) {
     const d = startOfDay(now);
     d.setDate(d.getDate() - i);
-    const count = state.history.filter(function(entry){ return entry.mode === 'work' && isSameDay(entry.completedAt,d); }).length;
+    const count = stats.counts.get(today - i) || 0;
     days.push({ date:d, count:count });
   }
   const max = Math.max(1, ...days.map(function(day){ return day.count; }));
-  $('weekInsights').textContent = t('goal.insights', {
-    days: days.filter(day => day.count).length,
-    avg: weekEntries.length ? durationLabel(weekMinutes / weekEntries.length) : '0 min'
+  $('weekInsights').textContent = t('stats.summary', {
+    active, days:range, avg: selected.length ? durationLabel(minutes / selected.length) : '0 min'
   });
+  dom.weekChart.hidden = range !== 7;
+  dom.weekChart.setAttribute('aria-label', t('stats.chart'));
   dom.weekChart.innerHTML = days.map(function(day) {
     const height = day.count ? Math.max(12, Math.round((day.count / max) * 100)) : 3;
     const label = day.date.toLocaleDateString({ es:'es-CL', en:'en-US', pt:'pt-BR' }[state.lang], { weekday:'short' }).replace('.','');
     return '<div class="week-bar-wrap"><div class="week-bar" style="--bar:' + height + '"></div><strong>' + day.count + '</strong><span>' + escapeHtml(label) + '</span></div>';
   }).join('');
 
-  const recent = state.history.filter(function(entry){ return entry.mode === 'work'; }).slice(-12).reverse();
+  const recent = selected.slice(-historyLimit).reverse();
+  $('moreHistory').hidden = selected.length <= historyLimit;
   dom.sessionHistory.innerHTML = recent.length ? recent.map(function(entry) {
     const when = new Date(entry.completedAt);
     const locale = { es:'es-CL', en:'en-US', pt:'pt-BR' }[state.lang];
@@ -2189,7 +2276,7 @@ function renderProgress() {
     return '<div class="history-item"><span class="history-dot"></span><div class="history-main"><strong>' +
       escapeHtml(entry.taskText || t('timer.focusTime')) + '</strong><span>' + durationLabel(entry.durationMin) + ' · ' + escapeHtml(dateText) +
       '</span></div><span class="history-time">' + escapeHtml(timeText) + '</span></div>';
-  }).join('') : '<div class="history-empty">' + escapeHtml(t('progress.empty')) + '</div>';
+  }).join('') : '<div class="history-empty">' + escapeHtml(t(work.length ? 'stats.none' : 'progress.empty')) + '</div>';
 }
 
 function closeActivityDialog() {

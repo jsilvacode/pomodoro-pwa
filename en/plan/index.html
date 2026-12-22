@@ -3,9 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pomodoro study planner: calculate focus time and breaks | Flowmodoro</title>
-  <meta name="description" content="Find out how many 25-minute Pomodoros fit into your study session. See your total focus time, short and long breaks, and spare minutes.">
+  <title>Pomodoro study planner: 25/5 vs 50/10 timer | Flowmodoro</title>
+  <meta name="description" content="Compare 25/5 and 50/10 Pomodoro study schedules. Calculate focus blocks, breaks and spare time with examples for one or two hours.">
   <link rel="canonical" href="https://www.flowmodoro.cloud/en/plan/">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"WebApplication",
+    "name":"25/5 and 50/10 Pomodoro study planner","inLanguage":"en",
+    "url":"https://www.flowmodoro.cloud/en/plan/",
+    "description":"Calculate full study blocks, breaks between them and time left in a study session.",
+    "applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,
+    "author":{"@type":"Person","name":"Julio Silva","url":"https://www.flowmodoro.cloud/es/info/"}
+  }
+  </script>
   <link rel="alternate" hreflang="es" href="https://www.flowmodoro.cloud/es/plan/">
   <link rel="alternate" hreflang="en" href="https://www.flowmodoro.cloud/en/plan/">
   <link rel="alternate" hreflang="pt" href="https://www.flowmodoro.cloud/pt/plan/">
@@ -19,6 +29,9 @@
   <h1>How many Pomodoros fit in your day?</h1>
   <p>An hour before class gives you two 25-minute blocks and a 5-minute break. Use the last 5 minutes to write down questions for your teacher.</p>
   <section>
+    <label class="rhythm" for="rhythm">Focus / break
+      <select id="rhythm"><option value="25">25 / 5 min</option><option value="50">50 / 10 min</option></select>
+    </label>
     <label for="available">Available time · <strong id="budget">60 min</strong></label>
     <input id="available" type="range" min="25" max="480" step="5" value="60">
     <dl class="plan" aria-live="polite">
@@ -29,10 +42,12 @@
     </dl>
     <a class="cta" href="../../">Open the timer →</a>
   </section>
-  <h2>How the schedule works</h2>
-  <p>Each block lasts 25 minutes. Allow 5 minutes between blocks, or 15 after every fourth block. The schedule ends when the last full block ends, leaving you free to rest afterwards.</p>
+  <h2>Which Pomodoro timer fits your task: 25/5 or 50/10?</h2>
+  <p>With 25/5, you focus for 25 minutes and take a 5-minute break. Try it for flashcards or short exercises. The 50/10 rhythm gives you 50 minutes of work followed by a 10-minute break. It can suit longer reading or coding sessions.</p>
+  <p>The calculator counts breaks only between full blocks. After every fourth block, a longer break replaces the short one: 15 minutes for 25/5 or 30 for 50/10. Choose Fixed time on the timer, pick a preset in Settings and save.</p>
   <h2>Example: a two-hour study session</h2>
   <p>Review your notes in the first block, practise in the next two and check your answers in the fourth. That gives you 100 minutes of focus, 15 minutes of breaks and 5 minutes to spare. In Today, choose a daily goal close to your focus time. This planner leaves your settings unchanged.</p>
+  <p>With 50/10 you also get 100 minutes of focus: read for 50 minutes, rest for 10 and spend 50 summarising what you read. You have 10 minutes left and fewer interruptions.</p>
   <a href="../">Prefer an open-ended session? Calculate your break.</a>
 </main>
 <footer>Julio Silva <a href="../../es/info/">Privacy, terms and contact (Spanish)</a></footer>
