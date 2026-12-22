@@ -12,6 +12,9 @@ test('product pages are discoverable in each language and link to the timer', ()
     const html = read(path + 'index.html');
     assert.ok(read('sitemap.xml').includes(`<loc>${origin}${path}</loc>`));
     assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
+    assert.ok(html.includes(`property="og:url" content="${origin}${path}"`));
+    assert.ok(html.includes('id="tracker"'));
+    assert.ok(read(lang + '/plan/index.html').includes('href="../flowmodoro/#tracker"'));
     assert.ok(html.includes('class="cta" href="../../"'));
     assert.ok(read(lang + '/index.html').includes('href="flowmodoro/"'));
     for (const other of ['es','en','pt']) assert.ok(html.includes(`hreflang="${other}" href="${origin}${other}/flowmodoro/"`));
