@@ -269,7 +269,10 @@
     <div class="container">
       <div class="section-header section-header-lean today-header">
         <div class="today-header-copy">
-          <div class="section-badge" data-i18n="nav.today">Hoy</div>
+          <div class="task-heading-tools">
+            <div class="section-badge" data-i18n="nav.today">Hoy</div>
+            <button class="clear-done-subtle" id="clearDoneBtn" type="button" data-i18n="tasks.clearDone" hidden>Limpiar completadas</button>
+          </div>
           <h2 class="section-title" data-i18n="tasks.title">¿Qué vas a hacer ahora?</h2>
           <p class="section-subtitle" data-i18n="tasks.subtitle">Anota lo que harás y elige una prioridad.</p>
         </div>
@@ -308,7 +311,6 @@
           <output id="goalPercent" for="goalMinutes"></output>
         </span>
       </div>
-      <button class="clear-done-subtle" id="clearDoneBtn" type="button" data-i18n="tasks.clearDone" hidden>Limpiar completadas</button>
 
       <div class="progress-disclosure" id="progress-section">
         <button class="progress-disclosure-trigger" id="activityOpenBtn" type="button" aria-haspopup="dialog" aria-controls="activityDialog">

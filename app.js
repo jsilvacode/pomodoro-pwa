@@ -685,6 +685,8 @@ function showAppView(view, options) {
 
   document.querySelectorAll('[data-view-target]').forEach(function(control) {
     control.classList.toggle('active', control.dataset.viewTarget === next);
+    if (control.dataset.viewTarget === next) control.setAttribute('aria-current','location');
+    else control.removeAttribute('aria-current');
   });
 
   if (!(options && options.keepHash)) {
@@ -1940,8 +1942,8 @@ function renderTasks() {
     const isActive = task.id === state.activeTaskId;
     const focusLabel = isActive ? t('tasks.unfocus') : t('tasks.focus');
     item.innerHTML =
-      '<button class="task-check" data-action="toggle" aria-pressed="' + task.done + '" aria-label="' + escapeHtml(t('tasks.complete')) + '">' + (task.done ? '✓' : '') + '</button>' +
-      '<span class="task-text">' + escapeHtml(task.text) + '</span>' +
+      '<button class="task-check" data-action="toggle" aria-pressed="' + task.done + '" aria-label="' + escapeHtml(t('tasks.complete') + ': ' + task.text) + '">' + (task.done ? '✓' : '') + '</button>' +
+      '<span class="task-text" title="' + escapeHtml(task.text) + '">' + escapeHtml(task.text) + '</span>' +
       '<div class="pomo-badge" title="' + escapeHtml(t('tasks.estimation')) + '"><span class="pomo-count">🍅 ' + task.actPomos + '/' + task.estPomos + '</span></div>' +
       '<button class="task-focus-control' + (isActive ? ' is-active' : '') + '" data-action="focus" type="button" aria-pressed="' + isActive + '" aria-label="' + escapeHtml(focusLabel + ': ' + task.text) + '" title="' + escapeHtml(focusLabel) + '"' + (task.done ? ' disabled' : '') + '>' + escapeHtml(focusLabel) + '</button>' +
       '<div class="task-actions">' +
@@ -2054,6 +2056,7 @@ dom.taskList.addEventListener('click', function(event) {
 
 function performTaskAction(action, task, item) {
   closeTaskMenus();
+  const restoreCheck = action === 'toggle' && item?.contains(document.activeElement);
   if (action === 'toggle') {
     task.done = !task.done;
     if (task.done && state.activeTaskId === task.id) {
@@ -2094,17 +2097,19 @@ function performTaskAction(action, task, item) {
   renderTasks();
   renderFocusUI();
   updateTaskSessionNotice();
+  if (restoreCheck) taskRow(task.id)?.querySelector('.task-check')?.focus({preventScroll:true});
 }
 
 function addTask() {
   const text = dom.taskInput.value.trim();
   if (!text) return;
   createTask(text);
+  dom.taskList.scrollTop = 0;
   dom.taskInput.value = '';
 }
 
 dom.addTaskBtn.addEventListener('click', addTask);
-dom.taskInput.addEventListener('keydown', function(event){ if (event.key === 'Enter') addTask(); });
+dom.taskInput.addEventListener('keydown', function(event){ if (event.key === 'Enter' && !event.isComposing) addTask(); });
 
 let clearDoneArmed = false;
 let clearDoneTimer = null;
