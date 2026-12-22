@@ -69,6 +69,8 @@ const TRANSLATIONS = {
     'shortcuts.title':'Atajos de teclado','shortcuts.toggle':'Iniciar / pausar','shortcuts.reset':'Reiniciar','shortcuts.modes':'Cambiar modo',
     'shortcuts.focus':'Ir a Foco / salir de inmersión','shortcuts.newTask':'Nueva tarea','shortcuts.help':'Ver atajos','shortcuts.escape':'Cerrar / salir y pausar',
     'install.ios':'En iPhone o iPad: abre Compartir en Safari y elige “Añadir a pantalla de inicio”.',
+    'install.help':'En Chrome o Edge, abre el menú y busca «Instalar Flowmodoro» o «Añadir a pantalla de inicio». En Safari para Mac usa Archivo → Añadir al Dock. Si no aparece la opción, puedes guardar un marcador.',
+    'intro.link':'Descubre Flowmodoro','card.title':'Compartir mi semana','card.help':'Solo se incluye lo que ves en la imagen. Tus tareas quedan fuera.','card.save':'Descargar PNG','card.share':'Compartir','card.error':'No se pudo compartir. Prueba a descargar el PNG.','card.failed':'No se pudo preparar la imagen. Vuelve a abrir el resumen.',
     'ambient.label':'Ambiente','ambient.off':'Sin audio','ambient.rain':'Lluvia suave','ambient.nightForest':'Bosque nocturno','ambient.cafe':'Café','ambient.campfire':'Fogata',
     'ambient.sound':'Sonido','ambient.focusSound':'Sonido de foco',
     'ambient.spotifySection':'Playlists en Spotify','ambient.spotifyExternal':'Se abren en Spotify',
@@ -140,6 +142,8 @@ const TRANSLATIONS = {
     'shortcuts.title':'Keyboard shortcuts','shortcuts.toggle':'Start / pause','shortcuts.reset':'Reset','shortcuts.modes':'Change mode',
     'shortcuts.focus':'Go to Focus / exit immersion','shortcuts.newTask':'New task','shortcuts.help':'Show shortcuts','shortcuts.escape':'Close / exit and pause',
     'install.ios':'On iPhone or iPad: open Share in Safari and choose “Add to Home Screen”.',
+    'install.help':'In Chrome or Edge, open the menu and look for Install Flowmodoro or Add to Home Screen. In Safari on Mac, choose File → Add to Dock. If unavailable, bookmark this page.',
+    'intro.link':'Discover Flowmodoro','card.title':'Share my week','card.help':'Only the image below is shared. Task names stay private.','card.save':'Download PNG','card.share':'Share','card.error':'Sharing failed. Try downloading the PNG.','card.failed':'Could not prepare the image. Reopen the summary to retry.',
     'ambient.label':'Ambience','ambient.off':'No audio','ambient.rain':'Gentle rain','ambient.nightForest':'Night forest','ambient.cafe':'Café','ambient.campfire':'Campfire',
     'ambient.sound':'Sound','ambient.focusSound':'Focus sound',
     'ambient.spotifySection':'Spotify playlists','ambient.spotifyExternal':'Opens in Spotify',
@@ -156,6 +160,8 @@ const TRANSLATIONS = {
     'sponsor.contact':'Consultar sobre patrocínios',
     'flow.on':'Tempo livre','flow.off':'Tempo definido','flow.finish':'Terminar e descansar','flow.label':'1 min de pausa a cada 5 de foco',
     'goal.label':'Meta diária','stats.before':'Período anterior: {time}','stats.week':'Últimos 7 dias','stats.none':'Nenhuma sessão de foco neste período.',
+    'install.help':'No Chrome ou Edge, abra o menu e procure Instalar Flowmodoro ou Adicionar à tela inicial. No Safari para Mac, use Arquivo → Adicionar ao Dock. Se a opção não aparecer, salve a página nos favoritos.',
+    'intro.link':'Conheça o Flowmodoro','card.title':'Compartilhar minha semana','card.help':'Apenas a imagem abaixo é compartilhada. Os nomes das tarefas ficam privados.','card.save':'Baixar PNG','card.share':'Compartilhar','card.error':'Não foi possível compartilhar. Tente baixar o PNG.','card.failed':'Não foi possível preparar a imagem. Abra o resumo novamente.',
     'goal.left':'Faltam {time} para a meta.','goal.met':'Meta atingida! Faça uma pausa.','plan.link':'Planejar meu tempo ↗',
     'stats.device':'Neste dispositivo','stats.streak':'Sequência atual','stats.best':'Melhor sequência','stats.days':'{n} dias','stats.day':'1 dia',
     'stats.keep':'Conclua um bloco hoje para manter a sequência.','stats.rule':'Cada dia com pelo menos um bloco de foco concluído soma um dia à sequência.',
@@ -464,6 +470,7 @@ function applyTranslations() {
   $('methodGuide').href = state.lang + '/';
   $('methodGuide').textContent = t('guide.methods');
   $('planLink').href = state.lang + '/plan/';
+  $('introLink').href = state.lang + '/flowmodoro/';
   $('planLink').textContent = t('plan.link');
   if (state.sessionPhase === 'ready' && state.currentMode === 'work') document.title = t('page.title');
   updateNotificationButton();
@@ -2259,6 +2266,14 @@ function renderProgress() {
     active, days:range, avg: selected.length ? durationLabel(minutes / selected.length) : '0 min'
   });
   dom.weekChart.hidden = range !== 7;
+  $('weekCard').hidden = range !== 7 || !weekEntries.length;
+  if ($('weekCard').hidden) $('weekCard').open = false;
+  if (window.FlowWeek) window.FlowWeek.update({
+    language: state.lang,
+    minutes: weekMinutes,
+    counts: days.map(day => day.count),
+    end: today
+  });
   dom.weekChart.setAttribute('aria-label', t('stats.chart'));
   dom.weekChart.innerHTML = days.map(function(day) {
     const height = day.count ? Math.max(12, Math.round((day.count / max) * 100)) : 3;
@@ -2397,32 +2412,45 @@ document.addEventListener('keydown', function(event) {
 });
 
 let deferredInstallPrompt = null;
-const isiOSDevice = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isiOSDevice = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-if (isiOSDevice && dom.installDrawerBtn) {
-  dom.installDrawerBtn.hidden = false;
+function showInstallHelp(visible) {
+  $('installHelp').hidden = !visible;
+  $('installHelp').textContent = visible ? t(isiOSDevice ? 'install.ios' : 'install.help') : '';
+  dom.installDrawerBtn.setAttribute('aria-expanded', String(visible));
 }
 
 window.addEventListener('beforeinstallprompt', function(event) {
   event.preventDefault();
   deferredInstallPrompt = event;
-  if (dom.installDrawerBtn) dom.installDrawerBtn.hidden = false;
+  showInstallHelp(false);
+  dom.installDrawerBtn.hidden = dom.body.classList.contains('standalone-app');
 });
 
 async function triggerInstall() {
   if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    try { await deferredInstallPrompt.userChoice; } catch (error) {}
+    const prompt = deferredInstallPrompt;
     deferredInstallPrompt = null;
-    if (dom.installDrawerBtn) dom.installDrawerBtn.hidden = true;
+    dom.installDrawerBtn.disabled = true;
+    try {
+      await prompt.prompt();
+      const choice = await prompt.userChoice;
+      if (choice.outcome === 'accepted') dom.installDrawerBtn.hidden = true;
+    } catch (error) {
+      showInstallHelp(true);
+    } finally {
+      dom.installDrawerBtn.disabled = false;
+    }
     return;
   }
-  if (isiOSDevice) window.alert(t('install.ios'));
+  showInstallHelp($('installHelp').hidden);
 }
 
 if (dom.installDrawerBtn) dom.installDrawerBtn.addEventListener('click', triggerInstall);
 window.addEventListener('appinstalled', function(){
   signalUsage('install');
+  showInstallHelp(false);
   deferredInstallPrompt = null;
   if (dom.installDrawerBtn) dom.installDrawerBtn.hidden = true;
 });
@@ -2586,6 +2614,7 @@ function resolveInitialView() {
 function init() {
   refreshAtMidnight();
   const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  dom.installDrawerBtn.hidden = standalone;
   if (standalone) {
     dom.body.classList.add('standalone-app');
     if (dom.installDrawerBtn) dom.installDrawerBtn.hidden = true;

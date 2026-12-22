@@ -24,7 +24,7 @@
     const onChange = options.onChange || function() {};
     function read(key) { try { return storage && storage.getItem(key); } catch (_) { return null; } }
     function save(key, value) { try { if (storage) storage.setItem(key, value); } catch (_) { /* Memoria en navegación privada. */ } }
-    let selected = catalog.some(s => s.id === read('fm_scene')) ? read('fm_scene') : 'horizonte';
+    let selected = catalog.some(s => s.id === read('fm_scene')) ? read('fm_scene') : 'aura';
     let rotate = read('fm_scene_rotate') === 'true';
     let revision = 0;
     let loaded = false;

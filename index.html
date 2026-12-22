@@ -303,17 +303,10 @@
         <span><strong id="todaySessions">0</strong> <span data-i18n="today.sessions">sesiones</span></span>
         <i>·</i>
         <span><strong id="todayMinutes">0 min</strong> <span data-i18n="today.focus">en foco</span></span>
-      </div>
-
-      <div class="daily-goal">
-        <label for="goalMinutes" id="goalLabel" data-i18n="goal.label">Meta diaria</label>
-        <select id="goalMinutes">
-          <option>15</option><option>25</option><option>50</option><option>60</option><option>90</option><option>120</option><option>180</option><option>240</option>
-        </select> min
-        <output id="goalPercent" for="goalMinutes"></output>
-        <progress id="goalProgress" aria-labelledby="goalLabel"></progress>
-        <small id="goalHint"></small>
-        <a id="planLink" href="es/plan/" target="_blank" rel="noopener">Planificar mi tiempo ↗</a>
+        <span class="goal-inline"><span data-i18n="goal.label">Meta diaria</span>
+          <progress id="goalProgress" aria-labelledby="goalLabel"></progress>
+          <output id="goalPercent" for="goalMinutes"></output>
+        </span>
       </div>
       <button class="clear-done-subtle" id="clearDoneBtn" type="button" data-i18n="tasks.clearDone" hidden>Limpiar completadas</button>
 
@@ -434,6 +427,7 @@
       <p class="footer-tagline" data-i18n="footer.developed">Desarrollado con ❤️ por Julio Silva</p>
       <p class="footer-email">jsilvacode@gmail.com</p>
       <a class="footer-tagline" data-i18n="sponsor.contact" href="mailto:jsilvacode@gmail.com?subject=Flowmodoro%20%7C%20Sponsorship">Consultar por patrocinios</a>
+      <a class="footer-tagline" id="introLink" href="es/flowmodoro/" data-i18n="intro.link">Descubre Flowmodoro</a>
       <p class="footer-tagline"><a href="es/" lang="es">Guía Pomodoro</a> · <a href="en/" lang="en">Pomodoro guide</a> · <a href="pt/" lang="pt">Guia Pomodoro</a></p>
       <nav class="footer-tagline info-links" lang="es" aria-label="Información">
         <a href="es/info/">Sobre Flowmodoro</a>
@@ -565,6 +559,14 @@
 
     <div class="drawer-section drawer-section-primary" id="timerSettingsSection">
       <h3 data-i18n="settings.timer">Temporizador</h3>
+      <div class="daily-goal">
+        <label for="goalMinutes" id="goalLabel" data-i18n="goal.label">Meta diaria</label>
+        <select id="goalMinutes">
+          <option>15</option><option>25</option><option>50</option><option>60</option><option>90</option><option>120</option><option>180</option><option>240</option>
+        </select> min
+        <a id="planLink" href="es/plan/" target="_blank" rel="noopener">Planificar mi tiempo ↗</a>
+        <small id="goalHint"></small>
+      </div>
       <div class="focus-presets">
         <button type="button" id="classicPreset">25 / 5 min</button>
         <button type="button" id="extendedPreset">50 / 10 min</button>
@@ -613,7 +615,8 @@
     </details>
 
     <div class="drawer-section drawer-links">
-      <button class="drawer-link" id="installDrawerBtn" type="button" data-i18n="nav.install" hidden>Instalar App</button>
+      <button class="drawer-link" id="installDrawerBtn" type="button" data-i18n="nav.install" aria-controls="installHelp" aria-expanded="false" hidden>Instalar App</button>
+      <p id="installHelp" class="stats-note" role="status" hidden></p>
       <button class="drawer-link" id="guideDrawerBtn" type="button" data-guide-quick="true" data-i18n="nav.guide" aria-haspopup="dialog">Guía</button>
       <button class="drawer-link" id="shortcutsBtn" type="button" data-i18n="shortcuts.title">Atajos de teclado</button>
       <button class="drawer-link" id="supportDrawerBtn" type="button" data-i18n="nav.support">Apoyar proyecto</button>
@@ -646,6 +649,16 @@
           <p id="weekInsights"></p>
           <p id="periodComparison" class="stats-note"></p>
           <div class="week-chart" id="weekChart"></div>
+          <details id="weekCard" hidden>
+            <summary data-i18n="card.title">Compartir mi semana</summary>
+            <p class="stats-note" data-i18n="card.help">Solo se incluye lo que ves en la imagen. Tus tareas quedan fuera.</p>
+            <canvas id="weekCanvas" width="1080" height="1080" role="img"></canvas>
+            <div class="card-actions">
+              <button type="button" id="saveWeek" data-i18n="card.save">Descargar PNG</button>
+              <button type="button" id="shareWeek" data-i18n="card.share" hidden>Compartir</button>
+            </div>
+            <p id="cardStatus" role="status"></p>
+          </details>
           <div class="history-header">
             <div>
               <h3 data-i18n="progress.history">Historial reciente</h3>
@@ -725,6 +738,7 @@
   </div>
 
   <script src="scene-controller.js"></script>
+  <script src="weekly.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

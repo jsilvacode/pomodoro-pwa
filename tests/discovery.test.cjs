@@ -6,6 +6,18 @@ const vm = require('node:vm');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const origin = 'https://www.flowmodoro.cloud/';
 
+test('product pages are discoverable in each language and link to the timer', () => {
+  for (const lang of ['es','en','pt']) {
+    const path = lang + '/flowmodoro/';
+    const html = read(path + 'index.html');
+    assert.ok(read('sitemap.xml').includes(`<loc>${origin}${path}</loc>`));
+    assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
+    assert.ok(html.includes('class="cta" href="../../"'));
+    assert.ok(read(lang + '/index.html').includes('href="flowmodoro/"'));
+    for (const other of ['es','en','pt']) assert.ok(html.includes(`hreflang="${other}" href="${origin}${other}/flowmodoro/"`));
+  }
+});
+
 test('all localized planners link back to the timer and each other', () => {
   for (const lang of ['es','en','pt']) {
     const path = lang + '/plan/';

@@ -528,6 +528,20 @@ test('changing stats range preserves weekly totals, compares equal periods and p
   assert.match(app.el('focusAwards').innerHTML,/10 horas de foco<small>✓/);
 });
 
+test('weekly preview only receives totals and hides outside the seven-day view', () => {
+  const app = createApp();
+  app.run(`window.FlowWeek = {update: week => window.preview = week};
+    state.history = [{mode:'work', completedAt:Date.now(), durationMin:25, taskName:'PRIVATE'}];
+    renderProgress()`);
+  const preview = JSON.parse(app.run('JSON.stringify(window.preview)'));
+  assert.deepEqual(Object.keys(preview).sort(), ['counts','end','language','minutes']);
+  assert.deepEqual(preview.counts, [0,0,0,0,0,0,1]);
+  assert.equal(app.el('weekCard').hidden,false);
+  app.el('statsRange').value='30';
+  app.el('statsRange').dispatch('change');
+  assert.equal(app.el('weekCard').hidden,true);
+});
+
 test('50/10 preset only updates settings on save and never resets a paused session', () => {
   const app = createApp();
   app.run('startTimer()');

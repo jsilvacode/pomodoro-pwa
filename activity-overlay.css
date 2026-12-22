@@ -156,6 +156,14 @@ body.integrated-home:not(.focus-mode) .progress-disclosure {
 #periodTotals { font-weight:700; margin-top:.6rem; }
 #moreHistory:not([hidden]) { display:block; margin:.8rem auto; }
 #moreHistory[hidden], #weekChart[hidden] { display:none !important; }
+#weekCard { margin: 1rem 0; padding: .9rem; background:#0d2430; border-radius:16px; }
+#weekCard summary { cursor:pointer; color:#9de5d3; font-weight:700; }
+#weekCanvas { width:min(100%,360px); height:auto; display:block; margin:0 auto; border-radius:16px; }
+.card-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; margin-top:1rem; }
+.card-actions button { font:inherit; font-size:.9rem; color:#102330; background:#9de5d3; border-radius:2rem; padding:.7rem 1rem; cursor:pointer; }
+#cardStatus:not(:empty) { margin-top:.75rem; }
+#weekCard[hidden], #shareWeek[hidden], #installHelp[hidden], #installDrawerBtn[hidden] { display:none !important; }
+#installHelp { text-align:left; padding-inline:.5rem; }
 
 @media (min-width: 861px) {
   body.integrated-home:not(.focus-mode) .workspace-grid {
@@ -188,10 +196,18 @@ body.integrated-home:not(.focus-mode) .progress-disclosure {
     flex-direction: column;
     min-height: 0;
   }
+  body.integrated-home:not(.focus-mode) #tasks-section.app-view-today > .container {
+    height:auto;
+    min-height:100%;
+  }
+  body.integrated-home:not(.focus-mode) #tasks-section.app-view-today {
+    height:auto;
+    min-height:clamp(440px, calc(100vh - 280px), 540px);
+  }
   body.integrated-home:not(.focus-mode) #tasks-section .task-list {
-    min-height: 0;
+    min-height: 11rem;
     max-height: none;
-    flex: 1 1 auto;
+    flex: 1 1 11rem;
     overflow: auto;
     overscroll-behavior: contain;
   }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flowmodoro-v64';
+const CACHE_NAME = 'flowmodoro-v65';
 const AUDIO_CACHE_NAME = 'flowmodoro-audio-v1';
 const ASSETS = [
   './',
@@ -6,6 +6,7 @@ const ASSETS = [
   './styles.css',
   './activity-overlay.css',
   './app.js',
+  './weekly.js',
   './experience.css',
   './scene-controller.js',
   './assets/ambientes/horizonte.webp',
@@ -96,7 +97,7 @@ self.addEventListener('fetch', event => {
     const root = new URL('./', self.location.href);
     if (url.origin !== root.origin) return;
     const route = url.pathname.slice(root.pathname.length);
-    if (!/^(?:(?:es|en|pt)\/(?:plan\/)?|es\/info\/)?(?:index\.html)?$/.test(route)) return;
+    if (!/^(?:(?:es|en|pt)\/(?:(?:plan|flowmodoro)\/)?|es\/info\/)?(?:index\.html)?$/.test(route)) return;
     const key = new URL('index.html', url).href;
     event.respondWith(
       fetch(event.request)

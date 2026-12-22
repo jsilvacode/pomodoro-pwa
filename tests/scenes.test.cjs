@@ -18,7 +18,8 @@ test('valid saved scene and optional rotation restore independently', async () =
 test('invalid preferences fall back and rotation is disabled by default', async () => {
   let loads = 0;
   const controller = create({storage:memory({fm_scene:'missing',fm_scene_rotate:'invalid'}),loadImage:async () => {loads++;}});
-  assert.deepEqual(controller.getState(),{selected:'horizonte',rotate:false});
+  assert.deepEqual(controller.getState(),{selected:'aura',rotate:false});
+  assert.equal(create({storage:memory()}).getState().selected,'aura');
   assert.equal(await controller.select('missing'),false);
   assert.equal(await controller.onNewSession(),false);
   assert.equal(loads,0);
@@ -55,5 +56,5 @@ test('blocked storage still allows selecting and rotating scenes in memory', asy
   const controller = create({storage,loadImage:async () => {}});
   controller.setRotation(true);
   await controller.onNewSession();
-  assert.deepEqual(controller.getState(),{selected:'refugio',rotate:true});
+  assert.deepEqual(controller.getState(),{selected:'horizonte',rotate:true});
 });

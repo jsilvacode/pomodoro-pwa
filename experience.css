@@ -214,8 +214,9 @@ dialog.task-actions-dialog::backdrop { background: rgba(3,12,21,.2); backdrop-fi
 #finishFlow:disabled { opacity: .6; }
 .daily-goal { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 12px 0; font-size: .85rem; }
 .daily-goal select { font: inherit; color: inherit; background: var(--bg-surface); padding: 5px; border-radius: 8px; border: 1px solid #829ca8; }
-.daily-goal output { margin-left: auto; }
-.daily-goal progress { width: 100%; height: 8px; accent-color: #efa6b7; }
+.today-strip { flex-wrap:wrap; }
+.today-strip .goal-inline { display:inline-flex; align-items:center; gap:.45rem; margin-left:auto; }
+.goal-inline progress { width:clamp(3rem,5vw,5rem); height:5px; accent-color:#efa6b7; }
 #weekInsights { margin-block: 12px; font-size: .88rem; }
 #timeChoice:not([hidden]) { display:flex; width:fit-content; max-width:100%; margin:10px auto 0; padding:3px; border-radius:22px; background:#0b1a25; }
 #timeChoice button { margin:0; padding:6px 12px; border-radius:20px; text-decoration:none; color:#c7dae0; }
@@ -224,9 +225,9 @@ dialog.task-actions-dialog::backdrop { background: rgba(3,12,21,.2); backdrop-fi
 #guide-section .section-badge { color:#ffd4de; background:#162c38; }
 .daily-goal { padding: 12px 14px; border: 1px solid #87a7b339; border-radius: 16px; background: #0b1a2538; }
 .daily-goal select { color: #fff; background: #193340; }
-.daily-goal progress { border: 0; border-radius: 8px; overflow: hidden; margin: 3px 0; }
-.daily-goal progress::-webkit-progress-bar { background: #405965; }
-.daily-goal progress::-webkit-progress-value { background: #efa6b7; }
+.goal-inline progress { border:0; border-radius:8px; overflow:hidden; }
+.goal-inline progress::-webkit-progress-bar { background:#405965; }
+.goal-inline progress::-webkit-progress-value { background:#efa6b7; }
 #goalHint, #planLink { font-size: .78rem; line-height: 1.5; color:#d7e6eb; }
 #planLink { margin-left:auto; color:#9de5d3; text-decoration:underline; text-underline-offset:3px; }
 #editorialAd:not([hidden]) { margin:32px auto; width:min(92%,728px); min-height:100px; text-align:center; }
