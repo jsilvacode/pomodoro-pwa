@@ -17,3 +17,7 @@ footer { margin-top: 3rem; border-top: 1px solid #37505a; padding-top: 1.5rem; }
 :focus-visible { outline: 3px solid #f4cb87; outline-offset: 5px; }
 aside { margin: 2rem 0; border-block: 1px solid #37505a; padding: 1rem 0; }
 aside small { display: block; color: #b2c6ce; font-size: .7rem; letter-spacing: .1em; }
+[data-ad-slot="study-guide"] { min-height: 90px; display:grid; align-content:center; gap:.35rem; }
+.plan { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap:1rem; }
+.plan dd { margin:0; color:#9de5d3; font-size:1.7rem; font-variant-numeric:tabular-nums; }
+#budget { white-space:nowrap; color:#9de5d3; }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora Pomodoro: planifica tu tiempo de estudio | Flowmodoro</title>
+  <meta name="description" content="Calcula cuántos pomodoros de 25 minutos caben en tu horario. Obtén los minutos de estudio, las pausas cortas y largas y el tiempo que te queda.">
+  <link rel="canonical" href="https://www.flowmodoro.cloud/es/plan/">
+  <link rel="alternate" hreflang="es" href="https://www.flowmodoro.cloud/es/plan/">
+  <link rel="alternate" hreflang="en" href="https://www.flowmodoro.cloud/en/plan/">
+  <link rel="alternate" hreflang="pt" href="https://www.flowmodoro.cloud/pt/plan/">
+  <link rel="alternate" hreflang="x-default" href="https://www.flowmodoro.cloud/es/plan/">
+  <link rel="stylesheet" href="../../guide.css">
+  <script defer src="../../planner.js"></script>
+</head>
+<body>
+<nav aria-label="Idioma"><a href="../../">Flowmodoro</a><a href="./" aria-current="page">ES</a><a href="../../en/plan/" lang="en">EN</a><a href="../../pt/plan/" lang="pt">PT</a></nav>
+<main>
+  <h1>¿Cuántos pomodoros caben en tu día?</h1>
+  <p>Si tienes una hora antes de clase, puedes completar dos bloques de 25 minutos con una pausa de 5. Usa los últimos 5 minutos para apuntar las dudas que quieres resolver.</p>
+  <section>
+    <label for="available">Tiempo disponible · <strong id="budget">60 min</strong></label>
+    <input id="available" type="range" min="25" max="480" step="5" value="60">
+    <dl class="plan" aria-live="polite">
+      <div><dt>Bloques completos</dt><dd id="blocks">2</dd></div>
+      <div><dt>Concentración</dt><dd><span id="focus">50</span> min</dd></div>
+      <div><dt>Descansos</dt><dd><span id="breaks">5</span> min</dd></div>
+      <div><dt>Tiempo restante</dt><dd><span id="left">5</span> min</dd></div>
+    </dl>
+    <a class="cta" href="../../">Abrir el reloj →</a>
+  </section>
+  <h2>Cómo se calcula el plan</h2>
+  <p>Cada bloque dura 25 minutos. Entre bloques sumamos 5 minutos de descanso, o 15 tras cada cuarto bloque. El cálculo acaba cuando termina el último bloque completo. Puedes descansar después sin descontarlo de tu horario.</p>
+  <h2>Ejemplo: dos horas de estudio</h2>
+  <p>Reserva el primer bloque para repasar, los dos siguientes para practicar y el cuarto para corregir. Son 100 minutos de foco, 15 de descanso y 5 de margen. En «Hoy», elige una meta diaria cercana a los minutos de foco. El plan no cambia tus ajustes.</p>
+  <a href="../">¿Prefieres tiempo libre? Calcula una pausa proporcional.</a>
+</main>
+<footer>Julio Silva <a href="../info/">Privacidad, términos y contacto</a></footer>
+</body>
+</html>

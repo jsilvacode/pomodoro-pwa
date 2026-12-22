@@ -221,3 +221,17 @@ dialog.task-actions-dialog::backdrop { background: rgba(3,12,21,.2); backdrop-fi
 #timeChoice button { margin:0; padding:6px 12px; border-radius:20px; text-decoration:none; color:#c7dae0; }
 #timeChoice [aria-pressed="true"] { background:#365260; color:white; }
 .info-links { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+#guide-section .section-badge { color:#ffd4de; background:#162c38; }
+.daily-goal { padding: 12px 14px; border: 1px solid #87a7b339; border-radius: 16px; background: #0b1a2538; }
+.daily-goal select { color: #fff; background: #193340; }
+.daily-goal progress { border: 0; border-radius: 8px; overflow: hidden; margin: 3px 0; }
+.daily-goal progress::-webkit-progress-bar { background: #405965; }
+.daily-goal progress::-webkit-progress-value { background: #efa6b7; }
+#goalHint, #planLink { font-size: .78rem; line-height: 1.5; color:#d7e6eb; }
+#planLink { margin-left:auto; color:#9de5d3; text-decoration:underline; text-underline-offset:3px; }
+#editorialAd:not([hidden]) { margin:32px auto; width:min(92%,728px); min-height:100px; text-align:center; }
+body.focus-mode #editorialAd, #editorialAd[hidden] { display:none !important; }
+@media(max-width:600px) {
+  .integrated-home .home-intro p { min-height:2.9em; }
+  #editorialAd:not([hidden]) { min-height:250px; }
+}

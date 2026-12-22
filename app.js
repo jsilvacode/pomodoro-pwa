@@ -15,6 +15,7 @@ const TRANSLATIONS = {
     'sponsor.contact':'Consultar por patrocinios',
     'flow.on':'Tiempo libre','flow.off':'Tiempo definido','flow.finish':'Terminar y descansar','flow.label':'1 min de pausa por cada 5 de foco',
     'goal.label':'Meta diaria','goal.insights':'{days}/7 días activos · {avg} por sesión',
+    'goal.left':'Te quedan {time} para tu meta.','goal.met':'¡Meta cumplida! Tómate un descanso.','plan.link':'Planificar mi tiempo ↗',
     'home.logo':'Flowmodoro · Inicio','home.workspace':'Espacio de trabajo',
     'hero.badge':'✨ Tu flujo de trabajo perfecto','hero.title1':'Trabaja mejor,','hero.title2':'descansa mejor.',
     'hero.subtitle':'Usa la técnica Pomodoro para potenciar tu productividad con intervalos de trabajo y descanso que respetan tu cerebro.',
@@ -80,6 +81,7 @@ const TRANSLATIONS = {
     'sponsor.contact':'Sponsorship inquiries',
     'flow.on':'Open-ended','flow.off':'Fixed time','flow.finish':'Finish and rest','flow.label':'1 min off per 5 min of focus',
     'goal.label':'Daily goal','goal.insights':'{days}/7 active days · {avg} per session',
+    'goal.left':'{time} left to reach your goal.','goal.met':'Goal reached! Take a break.','plan.link':'Plan my time ↗',
     'home.logo':'Flowmodoro · Home','home.workspace':'Workspace',
     'hero.badge':'✨ Your perfect workflow','hero.title1':'Work smarter,','hero.title2':'rest better.',
     'hero.subtitle':'Use the Pomodoro technique with focused work and recovery intervals that respect your attention.',
@@ -144,6 +146,7 @@ const TRANSLATIONS = {
     'sponsor.contact':'Consultar sobre patrocínios',
     'flow.on':'Tempo livre','flow.off':'Tempo definido','flow.finish':'Terminar e descansar','flow.label':'1 min de pausa a cada 5 de foco',
     'goal.label':'Meta diária','goal.insights':'{days}/7 dias ativos · {avg} por sessão',
+    'goal.left':'Faltam {time} para a meta.','goal.met':'Meta atingida! Faça uma pausa.','plan.link':'Planejar meu tempo ↗',
     'hero.badge':'✨ Seu fluxo de trabalho ideal','hero.title1':'Trabalhe melhor,','hero.title2':'descanse melhor.','hero.subtitle':'Use a técnica Pomodoro para aumentar sua produtividade com intervalos de trabalho e descanso que respeitam sua atenção.','hero.cta':'Começar agora','hero.learn':'O que é Pomodoro?','hero.stat1':'min de foco','hero.stat2':'min de descanso','hero.stat3':'e depois 15 min de pausa',
     'timer.work':'Trabalho','timer.short':'Pausa curta','timer.long':'Pausa longa','timer.start':'Iniciar','timer.pause':'Pausar','timer.resume':'Retomar','timer.reset':'Reiniciar sessão','timer.utilities':'Controles adicionais','timer.adjustTimes':'Ajustar tempos','timer.confirmDiscard':'Descartar o bloco atual? O tempo não registrado será perdido.','timer.confirmReset':'Reiniciar e descartar o bloco atual? O tempo não registrado será perdido.','timer.focusTime':'Tempo de foco','timer.shortBreak':'Pausa curta','timer.longBreak':'Pausa longa',
     'timer.done.work':'Sessão de foco concluída.','timer.done.short':'Pausa concluída.','timer.done.long':'Pausa longa concluída.','timer.done.work.task':'Foco concluído · 🍅 {act}/{est} · {task}','timer.done.work.taskComplete':'Tarefa concluída · {task}','timer.focusTitle':'Focar em…','timer.focusChoose':'Escolher tarefa','timer.focusQuickAdd':'+ Nova tarefa…','timer.focusCompleted':'Tarefa concluída','timer.currentTask':'Esta sessão · {task}','timer.readyTask':'Próximo bloco · {task}','timer.nextTask':'Depois · {task}','timer.nextChoose':'Escolher uma tarefa para depois','timer.changeNext':'Trocar próxima tarefa',
@@ -445,6 +448,8 @@ function applyTranslations() {
   dom.html.lang = state.lang;
   $('methodGuide').href = state.lang + '/';
   $('methodGuide').textContent = t('guide.methods');
+  $('planLink').href = state.lang + '/plan/';
+  $('planLink').textContent = t('plan.link');
   if (state.sessionPhase === 'ready' && state.currentMode === 'work') document.title = t('page.title');
   updateNotificationButton();
 }
@@ -2118,6 +2123,7 @@ function renderToday() {
   $('goalProgress').max = goal;
   $('goalProgress').value = Math.min(goal, minutes);
   $('goalPercent').textContent = (minutes >= goal ? '✓ ' : '') + Math.floor(100 * minutes / goal) + '%';
+  $('goalHint').textContent = minutes >= goal ? t('goal.met') : t('goal.left', {time:durationLabel(goal - minutes)});
 
   const activeTask = state.tasks.find(function(task){ return task.id === state.activeTaskId && !task.done; });
   dom.todayReturnFocusLabel.textContent = t('today.returnFocus');
@@ -2130,6 +2136,17 @@ dom.todayReturnFocusBtn.addEventListener('click', function() {
   showAppView('focus');
   syncFocusPrep();
 });
+
+// Keep the daily goal current in tabs left open across local midnight.
+function refreshAtMidnight() {
+  const next = new Date();
+  next.setHours(24, 0, 0, 0);
+  setTimeout(function() {
+    renderToday();
+    renderProgress();
+    refreshAtMidnight();
+  }, next.getTime() - Date.now() + 100);
+}
 
 function startOfDay(date) {
   const d = new Date(date);
@@ -2480,6 +2497,7 @@ function resolveInitialView() {
 }
 
 function init() {
+  refreshAtMidnight();
   const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (standalone) {
     dom.body.classList.add('standalone-app');

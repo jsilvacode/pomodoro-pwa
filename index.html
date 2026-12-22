@@ -2,6 +2,7 @@
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta name="msvalidate.01" content="D6077B64FFFA52E6B8F9FE45FFA44B28" />
   <meta name="google-site-verification" content="tAELMev617Ulg6BOTfi-BtZ1jQ2fXI3XDmBy74O2xvs" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Temporizador Pomodoro online con tareas | Flowmodoro</title>
@@ -44,9 +45,11 @@
 
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face { font-family: Manrope; font-weight: 400 800; font-display: optional; src: url(https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2) format('woff2'); }
+    @font-face { font-family: "Cormorant Garamond"; font-weight: 400 500; font-display: optional; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2) format('woff2'); }
+  </style>
 
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="activity-overlay.css" />
@@ -309,6 +312,8 @@
         </select> min
         <output id="goalPercent" for="goalMinutes"></output>
         <progress id="goalProgress" aria-labelledby="goalLabel"></progress>
+        <small id="goalHint"></small>
+        <a id="planLink" href="es/plan/" target="_blank" rel="noopener">Planificar mi tiempo ↗</a>
       </div>
       <button class="clear-done-subtle" id="clearDoneBtn" type="button" data-i18n="tasks.clearDone" hidden>Limpiar completadas</button>
 
@@ -395,6 +400,7 @@
   </section>
 
   <!-- ═══════════════════════════════════ SUPPORT ══════════════════════════════════ -->
+  <aside id="editorialAd" data-ad-slot="after-guide" hidden></aside>
   <section class="section support-section" id="donation-section">
     <div class="section-parallax__bg">
       <div class="deco-blob support-deco"></div>

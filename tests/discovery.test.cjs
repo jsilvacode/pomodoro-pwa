@@ -6,6 +6,42 @@ const vm = require('node:vm');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const origin = 'https://www.flowmodoro.cloud/';
 
+test('all localized planners link back to the timer and each other', () => {
+  for (const lang of ['es','en','pt']) {
+    const path = lang + '/plan/';
+    const page = read(path + 'index.html');
+    assert.ok(read('sitemap.xml').includes(`<loc>${origin}${path}</loc>`));
+    assert.ok(read(lang + '/index.html').includes('href="plan/"'));
+    assert.ok(page.includes(`rel="canonical" href="${origin}${path}"`));
+    assert.ok(page.includes('class="cta" href="../../"'));
+    for (const other of ['es','en','pt']) {
+      assert.ok(page.includes(`hreflang="${other}" href="${origin}${other}/plan/"`));
+    }
+  }
+});
+
+test('planner counts only full blocks and substitutes a longer fourth break', () => {
+  const nodes = {available:{valueAsNumber:60,addEventListener(_, fn){this.input = fn;}}};
+  vm.runInNewContext(read('planner.js'), {
+    document:{getElementById:id => nodes[id] ||= {}}, window:{addEventListener(){}}
+  });
+  for (const [minutes, expected] of [[25,[1,25,0,0]],[60,[2,50,5,5]],[150,[4,100,15,35]],[155,[5,125,30,0]]]) {
+    nodes.available.valueAsNumber = minutes;
+    nodes.available.input();
+    assert.deepEqual(['blocks','focus','breaks','left'].map(k=>Number(nodes[k].textContent)),expected);
+  }
+});
+
+test('advertising placements are outside the workspace and no AdSense script loads', () => {
+  const home = read('index.html');
+  assert.ok(home.indexOf('data-ad-slot="after-guide" hidden') > home.indexOf('id="guide-section"'));
+  for (const lang of ['es','en','pt']) {
+    const guide = read(lang + '/index.html');
+    assert.ok(guide.includes('data-ad-slot="study-guide"'));
+    assert.doesNotMatch(home + guide, /adsbygoogle\.js/);
+  }
+});
+
 test('sponsorship stays in guides and requires a localized HTTPS placement', () => {
   assert.ok(!read('index.html').includes('sponsorship.js'));
   const source = read('sponsorship.js').replace('const placements = {};', '');

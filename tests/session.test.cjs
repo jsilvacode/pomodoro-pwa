@@ -489,5 +489,6 @@ test('daily goal persists and only completed work contributes', () => {
   const loaded = createApp(app.saved(), app.now());
   assert.equal(loaded.el('goalMinutes').value, '25');
   assert.equal(loaded.el('goalPercent').textContent, '✓ 100%');
+  assert.match(loaded.el('goalHint').textContent, /Meta cumplida/);
   assert.equal(loaded.el('goalProgress').value, 25);
 });

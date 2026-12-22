@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flowmodoro-v61';
+const CACHE_NAME = 'flowmodoro-v62';
 const AUDIO_CACHE_NAME = 'flowmodoro-audio-v1';
 const ASSETS = [
   './',
@@ -96,7 +96,7 @@ self.addEventListener('fetch', event => {
     const root = new URL('./', self.location.href);
     if (url.origin !== root.origin) return;
     const route = url.pathname.slice(root.pathname.length);
-    if (!/^(?:(?:es|en|pt)\/)?(?:index\.html)?$/.test(route)) return;
+    if (!/^(?:(?:es|en|pt)\/(?:plan\/)?|es\/info\/)?(?:index\.html)?$/.test(route)) return;
     const key = new URL('index.html', url).href;
     event.respondWith(
       fetch(event.request)
