@@ -2,8 +2,20 @@
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="tAELMev617Ulg6BOTfi-BtZ1jQ2fXI3XDmBy74O2xvs" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flowmodoro — Haz más, con calma</title>
+  <title>Temporizador Pomodoro online con tareas | Flowmodoro</title>
+  <link rel="canonical" href="https://www.flowmodoro.cloud/" />
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"WebApplication",
+    "name":"Flowmodoro","url":"https://www.flowmodoro.cloud/",
+    "applicationCategory":"ProductivityApplication","operatingSystem":"Any",
+    "inLanguage":["es","en","pt"],"isAccessibleForFree":true,
+    "description":"Temporizador Pomodoro con tareas, ambientes y estadísticas de concentración.",
+    "author":{"@type":"Person","name":"Julio Silva"}
+  }
+  </script>
   <meta name="description" content="Elige una tarea, enfócate con un temporizador Pomodoro y descansa a tu ritmo. Flowmodoro reúne tu foco y tu plan del día en un solo lugar." />
   <meta name="theme-color" content="#0B1A25" />
 
@@ -19,16 +31,16 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.flowmodoro.cloud/" />
-  <meta property="og:title" content="Flowmodoro — Haz más, con calma" />
+  <meta property="og:title" content="Temporizador Pomodoro online con tareas | Flowmodoro" />
   <meta property="og:description" content="Tu tarea, tu reloj y tu plan del día en un solo lugar." />
-  <meta property="og:image" content="icons/og-image.png" />
+  <meta property="og:image" content="https://www.flowmodoro.cloud/icons/og-image.png" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://www.flowmodoro.cloud/" />
-  <meta property="twitter:title" content="Flowmodoro — Haz más, con calma" />
+  <meta property="twitter:title" content="Temporizador Pomodoro online con tareas | Flowmodoro" />
   <meta property="twitter:description" content="Tu tarea, tu reloj y tu plan del día en un solo lugar." />
-  <meta property="twitter:image" content="icons/og-image.png" />
+  <meta property="twitter:image" content="https://www.flowmodoro.cloud/icons/og-image.png" />
 
 
   <!-- Fonts -->
@@ -63,7 +75,7 @@
       <div class="home-intro-copy">
         <span class="home-intro-kicker" data-i18n="home.kicker">TU ESPACIO DE FOCO</span>
         <h1 id="homeTitle" data-i18n="home.title">Haz más, con calma.</h1>
-        <p data-i18n="home.subtitle">Un espacio sereno para concentrarte y descansar a tu ritmo.</p>
+        <p data-i18n="home.subtitle">Elige una tarea y concéntrate con tiempo definido o libre.</p>
       </div>
       <button class="home-help-btn" id="guideQuickBtn" type="button" data-guide-quick="true" data-i18n="guide.quick.open" aria-haspopup="dialog">Cómo se usa</button>
     </section>
@@ -119,7 +131,8 @@
         <div class="timer-display-container">
           <!-- View: Flip (Retro) -->
           <div class="view-flip" id="viewFlip">
-            <div class="flip-clock">
+            <span id="longClock" hidden></span>
+            <div class="flip-clock" id="flipClockDigits">
               <div class="flip-group">
                 <div class="flip-card" id="flip-m1" data-value="0">
                   <div class="half top"><span>2</span></div>
@@ -195,6 +208,11 @@
               <span class="timer-play-label" id="timerPlayLabel" data-i18n="timer.start">Iniciar</span>
             </button>
           </div>
+          <div id="timeChoice" hidden>
+            <button type="button" class="method-action" id="fixedTime" data-i18n="flow.off" aria-pressed="true">Tiempo definido</button>
+            <button type="button" class="method-action" id="methodToggle" data-i18n="flow.on" aria-pressed="false">Tiempo libre</button>
+          </div>
+          <button type="button" class="method-action" id="finishFlow" data-i18n="flow.finish" hidden>Terminar y descansar</button>
         </div>
 
         <div class="session-complete-card" id="sessionCompleteCard" hidden aria-live="polite">
@@ -284,6 +302,14 @@
         <span><strong id="todayMinutes">0 min</strong> <span data-i18n="today.focus">en foco</span></span>
       </div>
 
+      <div class="daily-goal">
+        <label for="goalMinutes" id="goalLabel" data-i18n="goal.label">Meta diaria</label>
+        <select id="goalMinutes">
+          <option>15</option><option>25</option><option>50</option><option>60</option><option>90</option><option>120</option><option>180</option><option>240</option>
+        </select> min
+        <output id="goalPercent" for="goalMinutes"></output>
+        <progress id="goalProgress" aria-labelledby="goalLabel"></progress>
+      </div>
       <button class="clear-done-subtle" id="clearDoneBtn" type="button" data-i18n="tasks.clearDone" hidden>Limpiar completadas</button>
 
       <div class="progress-disclosure" id="progress-section">
@@ -401,6 +427,14 @@
       </div>
       <p class="footer-tagline" data-i18n="footer.developed">Desarrollado con ❤️ por Julio Silva</p>
       <p class="footer-email">jsilvacode@gmail.com</p>
+      <a class="footer-tagline" data-i18n="sponsor.contact" href="mailto:jsilvacode@gmail.com?subject=Flowmodoro%20%7C%20Sponsorship">Consultar por patrocinios</a>
+      <p class="footer-tagline"><a href="es/" lang="es">Guía Pomodoro</a> · <a href="en/" lang="en">Pomodoro guide</a> · <a href="pt/" lang="pt">Guia Pomodoro</a></p>
+      <nav class="footer-tagline info-links" lang="es" aria-label="Información">
+        <a href="es/info/">Sobre Flowmodoro</a>
+        <a href="es/info/#privacidad">Privacidad</a>
+        <a href="es/info/#terminos">Términos</a>
+        <a href="es/info/#contacto">Contacto</a>
+      </nav>
     </div>
   </footer>
   </main>
@@ -468,6 +502,7 @@
         </article>
       </div>
       <a class="guide-deep-link" href="#guide-section" data-guide-editorial-link="true" data-i18n="guide.quick.editorialLink">Ver cómo funciona la técnica Pomodoro</a>
+      <a class="guide-deep-link" id="methodGuide" href="es/" target="_blank" rel="noopener">Calcula tu descanso ↗</a>
     </div>
   </dialog>
 
@@ -586,6 +621,7 @@
             <button class="activity-dialog-close" id="activityCloseBtn" type="button" data-i18n-aria="progress.close" aria-label="Cerrar actividad">×</button>
           </header>
           <div class="progress-detail-body">
+          <p id="weekInsights"></p>
           <div class="week-chart" id="weekChart" aria-label="Sesiones de foco de los últimos siete días"></div>
           <div class="history-header">
             <div>

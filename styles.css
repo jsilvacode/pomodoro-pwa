@@ -1730,6 +1730,11 @@ body[data-mode="long"] .ctrl-btn-primary {
 
 .footer-name { color: var(--text-primary); }
 
+.footer-tagline a, a.footer-tagline {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .footer-tagline {
   font-family: var(--font-ui);
   font-size: 0.85rem;
@@ -5324,6 +5329,21 @@ body.integrated-home:not(.focus-mode) #taskSessionNotice:not([hidden]) {
   font-weight: 500;
 }
 .guide-deep-link:hover { text-decoration: underline; }
+
+body.integrated-home:not(.focus-mode) #startBtn:not(:disabled) {
+  background: #efb1bf;
+  border-color: #efb1bf;
+  color: #102330;
+  font-weight: 700;
+}
+body.integrated-home:not(.focus-mode) #startBtn:not(:disabled):hover {
+  background: #ffd1db;
+}
+@media (max-width: 600px) and (max-height: 650px) {
+  body.integrated-home:not(.focus-mode) .home-intro .home-intro-kicker {
+    display: none;
+  }
+}
 
 body.integrated-home:not(.focus-mode) .update-toast {
   right: 1rem;

@@ -10,7 +10,11 @@ const TRANSLATIONS = {
     "focus.back":"Salir","scene.title":"Ambientes","scene.intro":"Elige dónde quieres estar.","scene.rotate":"Cambiar al iniciar un nuevo bloque de trabajo","scene.horizonte":"Horizonte","scene.refugio":"Refugio","scene.aura":"Aura","scene.horizonte.description":"Lago abierto y luz de atardecer","scene.refugio.description":"Bosque, niebla y calma","scene.aura.description":"Color y luz, sin distracciones","scene.loading":"Preparando el ambiente…","scene.error":"No se pudo cargar. Tu ambiente actual se conserva.","scene.ready":"Ambiente listo.",
     'nav.focus':'Foco','nav.today':'Hoy','nav.progress':'Progreso','nav.more':'Más','nav.settings':'Ajustes',
     'nav.timer':'Timer','nav.tasks':'Tareas','nav.guide':'Guía','nav.install':'Instalar App','nav.support':'Apoyar proyecto',
-    'home.kicker':'TU ESPACIO DE FOCO','home.title':'Haz más, con calma.','home.subtitle':'Un espacio sereno para concentrarte y descansar a tu ritmo.',
+    'home.kicker':'TU ESPACIO DE FOCO','home.title':'Haz más, con calma.','home.subtitle':'Elige una tarea y concéntrate con tiempo definido o libre.',
+    'page.title':'Temporizador Pomodoro online con tareas | Flowmodoro','guide.methods':'Calcula tu descanso ↗',
+    'sponsor.contact':'Consultar por patrocinios',
+    'flow.on':'Tiempo libre','flow.off':'Tiempo definido','flow.finish':'Terminar y descansar','flow.label':'1 min de pausa por cada 5 de foco',
+    'goal.label':'Meta diaria','goal.insights':'{days}/7 días activos · {avg} por sesión',
     'home.logo':'Flowmodoro · Inicio','home.workspace':'Espacio de trabajo',
     'hero.badge':'✨ Tu flujo de trabajo perfecto','hero.title1':'Trabaja mejor,','hero.title2':'descansa mejor.',
     'hero.subtitle':'Usa la técnica Pomodoro para potenciar tu productividad con intervalos de trabajo y descanso que respetan tu cerebro.',
@@ -71,7 +75,11 @@ const TRANSLATIONS = {
     "focus.back":"Exit","scene.title":"Scenes","scene.intro":"Choose where you want to be.","scene.rotate":"Change when starting a new work block","scene.horizonte":"Horizon","scene.refugio":"Retreat","scene.aura":"Aura","scene.horizonte.description":"An open lake in sunset light","scene.refugio.description":"Woodland, mist and quiet","scene.aura.description":"Light and color, without distractions","scene.loading":"Preparing your scene…","scene.error":"Unable to load. Your current scene is still here.","scene.ready":"Scene ready.",
     'nav.focus':'Focus','nav.today':'Today','nav.progress':'Progress','nav.more':'More','nav.settings':'Settings',
     'nav.timer':'Timer','nav.tasks':'Tasks','nav.guide':'Guide','nav.install':'Install App','nav.support':'Support project',
-    'home.kicker':'YOUR FOCUS SPACE','home.title':'Do more, at your own pace.','home.subtitle':'A calm space to focus and rest on your terms.',
+    'home.kicker':'YOUR FOCUS SPACE','home.title':'Do more, at your own pace.','home.subtitle':'Pick a task and focus with or without a time limit.',
+    'page.title':'Online Pomodoro timer with tasks | Flowmodoro','guide.methods':'Calculate your break ↗',
+    'sponsor.contact':'Sponsorship inquiries',
+    'flow.on':'Open-ended','flow.off':'Fixed time','flow.finish':'Finish and rest','flow.label':'1 min off per 5 min of focus',
+    'goal.label':'Daily goal','goal.insights':'{days}/7 active days · {avg} per session',
     'home.logo':'Flowmodoro · Home','home.workspace':'Workspace',
     'hero.badge':'✨ Your perfect workflow','hero.title1':'Work smarter,','hero.title2':'rest better.',
     'hero.subtitle':'Use the Pomodoro technique with focused work and recovery intervals that respect your attention.',
@@ -131,7 +139,11 @@ const TRANSLATIONS = {
   pt: {
     "focus.back":"Sair","scene.title":"Ambientes","scene.intro":"Escolha onde você quer estar.","scene.rotate":"Mudar ao iniciar um novo bloco de trabalho","scene.horizonte":"Horizonte","scene.refugio":"Refúgio","scene.aura":"Aura","scene.horizonte.description":"Lago aberto e luz do entardecer","scene.refugio.description":"Bosque, névoa e tranquilidade","scene.aura.description":"Luz e cor, sem distrações","scene.loading":"Preparando o ambiente…","scene.error":"Não foi possível carregar. Seu ambiente atual foi mantido.","scene.ready":"Ambiente pronto.",
     'nav.focus':'Foco','nav.today':'Hoje','nav.progress':'Progresso','nav.more':'Mais','nav.settings':'Configurações','nav.timer':'Temporizador','nav.tasks':'Tarefas','nav.guide':'Guia','nav.install':'Instalar app','nav.support':'Apoiar o projeto',
-    'home.kicker':'SEU ESPAÇO DE FOCO','home.title':'Faça mais, com calma.','home.subtitle':'Um espaço tranquilo para se concentrar e descansar no seu ritmo.','home.logo':'Flowmodoro · Início','home.workspace':'Espaço de trabalho',
+    'home.kicker':'SEU ESPAÇO DE FOCO','home.title':'Faça mais, com calma.','home.subtitle':'Escolha uma tarefa e concentre-se com tempo definido ou livre.','home.logo':'Flowmodoro · Início','home.workspace':'Espaço de trabalho',
+    'page.title':'Temporizador Pomodoro online com tarefas | Flowmodoro','guide.methods':'Calcule sua pausa ↗',
+    'sponsor.contact':'Consultar sobre patrocínios',
+    'flow.on':'Tempo livre','flow.off':'Tempo definido','flow.finish':'Terminar e descansar','flow.label':'1 min de pausa a cada 5 de foco',
+    'goal.label':'Meta diária','goal.insights':'{days}/7 dias ativos · {avg} por sessão',
     'hero.badge':'✨ Seu fluxo de trabalho ideal','hero.title1':'Trabalhe melhor,','hero.title2':'descanse melhor.','hero.subtitle':'Use a técnica Pomodoro para aumentar sua produtividade com intervalos de trabalho e descanso que respeitam sua atenção.','hero.cta':'Começar agora','hero.learn':'O que é Pomodoro?','hero.stat1':'min de foco','hero.stat2':'min de descanso','hero.stat3':'e depois 15 min de pausa',
     'timer.work':'Trabalho','timer.short':'Pausa curta','timer.long':'Pausa longa','timer.start':'Iniciar','timer.pause':'Pausar','timer.resume':'Retomar','timer.reset':'Reiniciar sessão','timer.utilities':'Controles adicionais','timer.adjustTimes':'Ajustar tempos','timer.confirmDiscard':'Descartar o bloco atual? O tempo não registrado será perdido.','timer.confirmReset':'Reiniciar e descartar o bloco atual? O tempo não registrado será perdido.','timer.focusTime':'Tempo de foco','timer.shortBreak':'Pausa curta','timer.longBreak':'Pausa longa',
     'timer.done.work':'Sessão de foco concluída.','timer.done.short':'Pausa concluída.','timer.done.long':'Pausa longa concluída.','timer.done.work.task':'Foco concluído · 🍅 {act}/{est} · {task}','timer.done.work.taskComplete':'Tarefa concluída · {task}','timer.focusTitle':'Focar em…','timer.focusChoose':'Escolher tarefa','timer.focusQuickAdd':'+ Nova tarefa…','timer.focusCompleted':'Tarefa concluída','timer.currentTask':'Esta sessão · {task}','timer.readyTask':'Próximo bloco · {task}','timer.nextTask':'Depois · {task}','timer.nextChoose':'Escolher uma tarefa para depois','timer.changeNext':'Trocar próxima tarefa',
@@ -254,6 +266,9 @@ const storedPhase = storedSession && ['ready','running','paused','finished'].inc
     : (storedSession && storedSession.sessionStartedAt && storedTimeLeft > 0 ? 'paused' : 'ready'));
 
 const state = {
+  flow: storedSession?.flow === true,
+  flowSince: Number(storedSession?.flowSince) || null,
+  flowBreak: Number(storedSession?.flowBreak) || 0,
   lang: initialLanguage,
   effectiveTheme: 'dark',
   durations: {
@@ -315,7 +330,24 @@ if (storedSession && !storedSession.phase && state.timeLeft === 0 && !state.isRu
   }
 }
 
-if (state.sessionPhase === 'running' && state.endTime) {
+function countingUp() {
+  return state.flow && state.currentMode === 'work';
+}
+
+function elapsedFlow() {
+  return Math.max(0, Math.floor((Date.now() - state.flowSince) / 1000));
+}
+
+function initialSeconds() {
+  if (countingUp()) return 0;
+  if (state.currentMode === 'short' && state.flowBreak) return state.flowBreak;
+  return state.durations[state.currentMode] * 60;
+}
+
+if (countingUp() && state.sessionPhase === 'running') {
+  state.flowSince = state.flowSince ?? Date.now() - state.timeLeft * 1000;
+  state.timeLeft = elapsedFlow();
+} else if (state.sessionPhase === 'running' && state.endTime) {
   const remaining = Math.max(0, Math.round((state.endTime - Date.now()) / 1000));
   if (remaining > 0) {
     state.isRunning = true;
@@ -411,6 +443,9 @@ function applyTranslations() {
     if (el.hasAttribute('title')) el.setAttribute('title', value);
   });
   dom.html.lang = state.lang;
+  $('methodGuide').href = state.lang + '/';
+  $('methodGuide').textContent = t('guide.methods');
+  if (state.sessionPhase === 'ready' && state.currentMode === 'work') document.title = t('page.title');
   updateNotificationButton();
 }
 
@@ -463,6 +498,7 @@ function applyDarkTheme() {
 
 function persistSession() {
   localStorage.setItem('fm_session', JSON.stringify({
+    flow: state.flow, flowSince: state.flowSince, flowBreak: state.flowBreak,
     currentMode: state.currentMode,
     timeLeft: state.timeLeft,
     totalTime: state.totalTime,
@@ -739,7 +775,7 @@ dom.saveSettings.addEventListener('click', function() {
   applyDarkTheme();
   updateModeTabs();
   if (state.sessionPhase === 'ready') {
-    state.timeLeft = state.durations[state.currentMode] * 60;
+    state.timeLeft = initialSeconds();
     state.totalTime = state.timeLeft;
     state.sessionStartedAt = null;
     state.sessionId = null;
@@ -1026,7 +1062,12 @@ function formatTime(seconds) {
 
 function updateTimerUI(force) {
   updateFlipClock(!!force);
-  dom.sessionLabel.textContent = SESSION_LABELS[state.currentMode]();
+  dom.sessionLabel.textContent = countingUp() ? t('flow.label') : SESSION_LABELS[state.currentMode]();
+  $('timeChoice').hidden = state.sessionPhase !== 'ready' || state.currentMode !== 'work';
+  $('methodToggle').setAttribute('aria-pressed', String(state.flow));
+  $('fixedTime').setAttribute('aria-pressed', String(!state.flow));
+  $('finishFlow').hidden = !countingUp() || !['running','paused'].includes(state.sessionPhase);
+  $('finishFlow').disabled = state.timeLeft < 1;
   const timerActionLabel = state.isRunning
     ? t('timer.pause')
     : state.sessionPhase === 'paused'
@@ -1049,12 +1090,19 @@ function updateTimerUI(force) {
   const isBreak = state.currentMode !== 'work';
   dom.breakTip.hidden = !isBreak;
   if (isBreak) dom.breakTip.textContent = t('break.tip' + (state.breakTipIndex + 1));
-  document.title = state.currentMode === 'work'
+  document.title = state.currentMode === 'work' && state.sessionPhase === 'ready'
+    ? t('page.title') : state.currentMode === 'work'
     ? formatTime(state.timeLeft) + ' · Flowmodoro'
     : formatTime(state.timeLeft) + ' · ' + SESSION_LABELS[state.currentMode]() + ' · Flowmodoro';
 }
 
 function updateFlipClock(force) {
+  $('flipClockDigits').hidden = state.timeLeft >= 6000;
+  $('longClock').hidden = state.timeLeft < 6000;
+  if (state.timeLeft >= 6000) {
+    $('longClock').textContent = formatTime(state.timeLeft);
+    return;
+  }
   const mins = Math.floor(state.timeLeft / 60).toString().padStart(2,'0');
   const secs = (state.timeLeft % 60).toString().padStart(2,'0');
   updateFlipCard('flip-m1', mins[0], force);
@@ -1102,8 +1150,8 @@ function updateModeTabs() {
   dom.tabWork.classList.toggle('active', state.currentMode === 'work');
   dom.tabShort.classList.toggle('active', state.currentMode === 'short');
   dom.tabLong.classList.toggle('active', state.currentMode === 'long');
-  dom.tabWorkDuration.textContent = state.durations.work + ' min';
-  dom.tabShortDuration.textContent = state.durations.short + ' min';
+  dom.tabWorkDuration.textContent = state.flow ? '00:00 ↑' : state.durations.work + ' min';
+  dom.tabShortDuration.textContent = state.flowBreak ? formatTime(state.flowBreak) : state.durations.short + ' min';
   dom.tabLongDuration.textContent = state.durations.long + ' min';
 }
 
@@ -1165,7 +1213,9 @@ function setMode(mode, options) {
   if (!preserveImmersive) exitFocusMode();
   clearCompletionState();
   state.currentMode = mode;
-  state.timeLeft = state.durations[mode] * 60;
+  state.flowSince = null;
+  state.flowBreak = options?.flowBreak || 0;
+  state.timeLeft = initialSeconds();
   state.totalTime = state.timeLeft;
   state.endTime = null;
   state.sessionStartedAt = null;
@@ -1191,6 +1241,31 @@ function setMode(mode, options) {
   }
 }
 
+// Local integration point. Never attach task text, session IDs or URLs.
+function signalUsage(action) {
+  if (typeof CustomEvent === 'function') {
+    window.dispatchEvent(new CustomEvent('flowmodoro:usage', { detail: { action, language: state.lang } }));
+  }
+}
+
+function chooseTime(flow) {
+  if (state.sessionPhase !== 'ready' || state.currentMode !== 'work' || state.flow === flow) return;
+  state.flow = flow;
+  setMode('work');
+}
+$('methodToggle').addEventListener('click', () => chooseTime(true));
+$('fixedTime').addEventListener('click', () => chooseTime(false));
+
+function finishFlow() {
+  if (!countingUp() || !['running','paused'].includes(state.sessionPhase)) return;
+  if (state.isRunning) pauseTimer();
+  if (!state.timeLeft) return;
+  state.totalTime = state.timeLeft;
+  state.flowBreak = Math.max(1, Math.round(state.totalTime / 5));
+  handleSessionEnd(false, Date.now());
+}
+$('finishFlow').addEventListener('click', finishFlow);
+
 function startTimer() {
   if (state.sessionPhase === 'finished') {
     transitionToPending(true, focusMode);
@@ -1200,13 +1275,14 @@ function startTimer() {
   clearAutoTransition();
   focusPrepDismissed = true;
   syncFocusPrep();
-  if (state.timeLeft <= 0) {
+  if (!countingUp() && state.timeLeft <= 0) {
     if (state.sessionPhase === 'paused') return;
     state.timeLeft = state.durations[state.currentMode] * 60;
     state.totalTime = state.timeLeft;
   }
   if (state.sessionPhase === 'ready') {
     if (state.currentMode === 'work' && sceneController) sceneController.onNewSession();
+    if (state.currentMode === 'work') signalUsage('focus_start');
     state.sessionId = state.sessionId || generateId();
     state.sessionTaskSnapshot = snapshotActiveTask();
     state.sessionTaskSnapshotCaptured = true;
@@ -1219,7 +1295,8 @@ function startTimer() {
   }
   state.sessionPhase = 'running';
   state.isRunning = true;
-  state.endTime = Date.now() + state.timeLeft * 1000;
+  state.flowSince = countingUp() ? Date.now() - state.timeLeft * 1000 : null;
+  state.endTime = countingUp() ? null : Date.now() + state.timeLeft * 1000;
   clearInterval(state.intervalId);
   state.intervalId = setInterval(tick, 250);
   markAsUsed();
@@ -1237,8 +1314,9 @@ function startTimer() {
 function pauseTimer() {
   if (!state.isRunning || state.sessionPhase !== 'running') return;
   const scheduledEnd = state.endTime;
-  const remaining = scheduledEnd ? Math.max(0, Math.round((scheduledEnd - Date.now()) / 1000)) : state.timeLeft;
-  if (remaining <= 0) {
+  const remaining = countingUp() ? elapsedFlow() : scheduledEnd ? Math.max(0, Math.round((scheduledEnd - Date.now()) / 1000)) : state.timeLeft;
+  state.flowSince = null;
+  if (!countingUp() && remaining <= 0) {
     clearInterval(state.intervalId);
     state.intervalId = null;
     state.isRunning = false;
@@ -1267,7 +1345,7 @@ function resetTimer() {
   pauseTimer();
   exitFocusMode();
   clearCompletionState();
-  state.timeLeft = state.durations[state.currentMode] * 60;
+  state.timeLeft = initialSeconds();
   state.totalTime = state.timeLeft;
   state.endTime = null;
   state.sessionStartedAt = null;
@@ -1284,6 +1362,14 @@ function resetTimer() {
 }
 
 function tick() {
+  if (countingUp() && state.isRunning) {
+    const elapsed = elapsedFlow();
+    if (elapsed !== state.timeLeft) {
+      state.timeLeft = elapsed;
+      updateTimerUI();
+    }
+    return;
+  }
   if (!state.isRunning || state.sessionPhase !== 'running' || !state.endTime) return;
   const scheduledEnd = state.endTime;
   const remaining = Math.max(0, Math.round((scheduledEnd - Date.now()) / 1000));
@@ -1315,13 +1401,17 @@ function recordSession(completedAt) {
     mode: state.currentMode,
     startedAt: state.sessionStartedAt || (Date.now() - state.totalTime * 1000),
     completedAt: completedAt || Date.now(),
-    durationMin: Math.round((state.totalTime / 60) * 10) / 10,
+    durationMin: state.totalTime / 60,
     taskId: snapshot ? snapshot.id : null,
     taskText: snapshot ? snapshot.text : ''
   };
   state.history.push(entry);
   saveHistory();
   return { entry:entry, alreadyRecorded:false };
+}
+
+function durationLabel(minutes) {
+  return minutes < 1 ? Math.round(minutes * 60) + ' s' : Math.round(minutes) + ' min';
 }
 
 function showCompletion(nextMode, entry) {
@@ -1331,9 +1421,10 @@ function showCompletion(nextMode, entry) {
   state.endTime = null;
   state.pendingNextMode = nextMode;
   state.completionEntry = entry;
-  dom.sessionCompleteTitle.textContent = Math.round(entry.durationMin) + ' min · ' + SESSION_LABELS[entry.mode]();
+  dom.sessionCompleteTitle.textContent = durationLabel(entry.durationMin) + ' · ' + SESSION_LABELS[entry.mode]();
   dom.sessionCompleteTask.textContent = entry.taskText || '';
   dom.nextSessionBtn.textContent = nextMode === 'work' ? t('complete.startFocus') : t('complete.startBreak');
+  if (countingUp()) dom.nextSessionBtn.textContent += ' · ' + formatTime(state.flowBreak);
   if (dom.completeTaskBtn) {
     const task = entry.taskId && state.tasks.find(function(item){ return item.id === entry.taskId && !item.done; });
     dom.completeTaskBtn.hidden = !task;
@@ -1349,7 +1440,7 @@ function transitionToPending(startImmediately, preserveImmersive) {
   clearAutoTransition();
   if (state.sessionPhase !== 'finished' || !state.pendingNextMode) return;
   const mode = state.pendingNextMode;
-  setMode(mode, { force:true, preserveImmersive: !!preserveImmersive });
+  setMode(mode, { force:true, preserveImmersive: !!preserveImmersive, flowBreak: countingUp() ? state.flowBreak : 0 });
   if (startImmediately) startTimer();
 }
 
@@ -1380,12 +1471,13 @@ function handleSessionEnd(restored, completedAt) {
   let nextMode = 'work';
   if (state.currentMode === 'work') {
     if (!state.pomoProgressApplied) {
-      state.pomoCount += 1;
+      if (!countingUp()) state.pomoCount += 1;
+      signalUsage('focus_complete');
       if (state.pomoCount >= 4) state.pomoCount = 0;
       state.pomoProgressApplied = true;
       persistSession();
     }
-    nextMode = state.pomoCount === 0 ? 'long' : 'short';
+    nextMode = !countingUp() && state.pomoCount === 0 ? 'long' : 'short';
     message = message || t('timer.done.work');
   } else {
     state.pomoProgressApplied = true;
@@ -1558,7 +1650,10 @@ async function releaseWakeLock() {
 }
 
 document.addEventListener('visibilitychange', function() {
-  if (document.visibilityState === 'visible' && state.isRunning) acquireWakeLock();
+  if (document.visibilityState !== 'visible') return;
+  if (state.isRunning) acquireWakeLock();
+  renderToday();
+  renderProgress();
 });
 
 function setActiveTask(id) {
@@ -2005,12 +2100,24 @@ function isSameDay(timestamp, date) {
   return value.getFullYear() === date.getFullYear() && value.getMonth() === date.getMonth() && value.getDate() === date.getDate();
 }
 
+const goals = [15,25,50,60,90,120,180,240];
+const savedGoal = Number(localStorage.getItem('fm_goal'));
+$('goalMinutes').value = String(goals.includes(savedGoal) ? savedGoal : 50);
+$('goalMinutes').addEventListener('change', function() {
+  localStorage.setItem('fm_goal', $('goalMinutes').value);
+  renderToday();
+});
+
 function renderToday() {
   const today = new Date();
   const workToday = state.history.filter(function(entry){ return entry.mode === 'work' && isSameDay(entry.completedAt, today); });
-  const minutes = Math.round(workToday.reduce(function(sum,entry){ return sum + entry.durationMin; },0));
+  const minutes = workToday.reduce(function(sum,entry){ return sum + entry.durationMin; },0);
   dom.todaySessions.textContent = String(workToday.length);
-  dom.todayMinutes.textContent = String(minutes) + ' min';
+  dom.todayMinutes.textContent = minutes ? durationLabel(minutes) : '0 min';
+  const goal = Number($('goalMinutes').value);
+  $('goalProgress').max = goal;
+  $('goalProgress').value = Math.min(goal, minutes);
+  $('goalPercent').textContent = (minutes >= goal ? '✓ ' : '') + Math.floor(100 * minutes / goal) + '%';
 
   const activeTask = state.tasks.find(function(task){ return task.id === state.activeTaskId && !task.done; });
   dom.todayReturnFocusLabel.textContent = t('today.returnFocus');
@@ -2036,7 +2143,8 @@ function renderProgress() {
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
   const weekEntries = state.history.filter(function(entry){ return entry.mode === 'work' && entry.completedAt >= sevenDaysAgo.getTime(); });
   dom.weekSessions.textContent = String(weekEntries.length);
-  dom.weekMinutes.textContent = String(Math.round(weekEntries.reduce(function(sum,entry){ return sum + entry.durationMin; },0)));
+  const weekMinutes = weekEntries.reduce((sum, entry) => sum + entry.durationMin, 0);
+  dom.weekMinutes.textContent = String(Math.round(weekMinutes));
   const days = [];
   for (let i=6; i>=0; i--) {
     const d = startOfDay(now);
@@ -2045,6 +2153,10 @@ function renderProgress() {
     days.push({ date:d, count:count });
   }
   const max = Math.max(1, ...days.map(function(day){ return day.count; }));
+  $('weekInsights').textContent = t('goal.insights', {
+    days: days.filter(day => day.count).length,
+    avg: weekEntries.length ? durationLabel(weekMinutes / weekEntries.length) : '0 min'
+  });
   dom.weekChart.innerHTML = days.map(function(day) {
     const height = day.count ? Math.max(12, Math.round((day.count / max) * 100)) : 3;
     const label = day.date.toLocaleDateString({ es:'es-CL', en:'en-US', pt:'pt-BR' }[state.lang], { weekday:'short' }).replace('.','');
@@ -2058,7 +2170,7 @@ function renderProgress() {
     const dateText = when.toLocaleDateString(locale, { day:'2-digit', month:'short' });
     const timeText = when.toLocaleTimeString(locale, { hour:'2-digit', minute:'2-digit' });
     return '<div class="history-item"><span class="history-dot"></span><div class="history-main"><strong>' +
-      escapeHtml(entry.taskText || t('timer.focusTime')) + '</strong><span>' + Math.round(entry.durationMin) + ' min · ' + escapeHtml(dateText) +
+      escapeHtml(entry.taskText || t('timer.focusTime')) + '</strong><span>' + durationLabel(entry.durationMin) + ' · ' + escapeHtml(dateText) +
       '</span></div><span class="history-time">' + escapeHtml(timeText) + '</span></div>';
   }).join('') : '<div class="history-empty">' + escapeHtml(t('progress.empty')) + '</div>';
 }
@@ -2206,6 +2318,7 @@ async function triggerInstall() {
 
 if (dom.installDrawerBtn) dom.installDrawerBtn.addEventListener('click', triggerInstall);
 window.addEventListener('appinstalled', function(){
+  signalUsage('install');
   deferredInstallPrompt = null;
   if (dom.installDrawerBtn) dom.installDrawerBtn.hidden = true;
 });

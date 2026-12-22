@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flowmodoro-v58';
+const CACHE_NAME = 'flowmodoro-v61';
 const AUDIO_CACHE_NAME = 'flowmodoro-audio-v1';
 const ASSETS = [
   './',
@@ -93,14 +93,25 @@ self.addEventListener('fetch', event => {
   }
 
   if (event.request.mode === 'navigate') {
+    const root = new URL('./', self.location.href);
+    if (url.origin !== root.origin) return;
+    const route = url.pathname.slice(root.pathname.length);
+    if (!/^(?:(?:es|en|pt)\/)?(?:index\.html)?$/.test(route)) return;
+    const key = new URL('index.html', url).href;
     event.respondWith(
       fetch(event.request)
-        .then(response => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', clone));
+        .then(async response => {
+          if (response.ok && !response.redirected && response.headers.get('content-type')?.includes('text/html')) {
+            try {
+              const cache = await caches.open(CACHE_NAME);
+              await cache.put(key, response.clone());
+            } catch (error) {
+              console.warn('Navigation cache unavailable', error);
+            }
+          }
           return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(async () => (await caches.match(key)) || Response.error())
     );
     return;
   }

@@ -443,3 +443,51 @@ test('scene and overlay changes preserve the running block, its task and audio s
   assert.equal(app.el('soundPopover').open,false);
   assert.equal(app.saved().fm_scene,'refugio');
 });
+test('Flowmodoro counts active time across reload, excludes pauses and preserves Pomodoro cycles', () => {
+  const app = createApp();
+  app.el('methodToggle').click();
+  app.run('startTimer()');
+  app.advance(600_000);
+  app.run('pauseTimer()');
+  app.advance(120_000);
+  app.run('startTimer()');
+  app.advance(300_000, false);
+  const loaded = createApp(app.saved(), app.now());
+  assert.equal(loaded.state().timeLeft, 900);
+  loaded.run('finishFlow(); finishFlow()');
+  assert.equal(loaded.state().history.length, 1);
+  assert.equal(loaded.state().history[0].durationMin, 15);
+  assert.equal(loaded.state().pomoCount, 0);
+  const finished = createApp(loaded.saved(), loaded.now());
+  finished.run('transitionToPending(true)');
+  assert.equal(finished.state().timeLeft, 180);
+  finished.advance(180_000);
+  finished.run('transitionToPending(false)');
+  assert.equal(finished.state().timeLeft, 0);
+  finished.el('fixedTime').click();
+  assert.equal(finished.state().timeLeft, 1500);
+});
+
+test('short Flowmodoro sessions show seconds and support immediate pause', () => {
+  const app = createApp();
+  app.el('methodToggle').click();
+  app.run('startTimer(); pauseTimer(); startTimer()');
+  app.advance(12_000);
+  app.el('finishFlow').click();
+  assert.match(app.el('sessionCompleteTitle').textContent, /^12 s/);
+  assert.equal(app.state().flowBreak, 2);
+});
+
+test('daily goal persists and only completed work contributes', () => {
+  const app = createApp();
+  app.el('goalMinutes').value = '25';
+  app.el('goalMinutes').dispatch('change');
+  app.run('startTimer()');
+  app.advance(1500_000);
+  app.run('transitionToPending(true)');
+  app.advance(300_000);
+  const loaded = createApp(app.saved(), app.now());
+  assert.equal(loaded.el('goalMinutes').value, '25');
+  assert.equal(loaded.el('goalPercent').textContent, '✓ 100%');
+  assert.equal(loaded.el('goalProgress').value, 25);
+});
